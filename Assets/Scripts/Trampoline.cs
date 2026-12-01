@@ -2,11 +2,11 @@ using UnityEngine;
 
 public class Trampoline : MonoBehaviour
 {
-    public float bounceForce = 15;
+    public float bounceForce = 15f;
 
     private void OnTriggerEnter(Collider other)
     {
-        PlayerMovement player = other.GetComponent<PlayerMovement>();
+        PlayerMovement player = other.GetComponentInParent<PlayerMovement>();
 
         if (player != null)
         {
