@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlaceableObject
   objectName: Box
   prefab: {fileID: 7350301432464289319, guid: 12d66a13899ee6347b0ffc60634ba51b, type: 3}
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 59953787c39bf9148878166ef277d11b, type: 3}

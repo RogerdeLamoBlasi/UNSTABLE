@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlaceableObject
   objectName: Tall Box
   prefab: {fileID: 8517997553365470495, guid: 17cbcf791130fd449a487c2974e7762d, type: 3}
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 449e837f681073d438b7b366357d5c32, type: 3}
