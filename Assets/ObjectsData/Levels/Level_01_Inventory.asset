@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 26b215baa05bf124b88a0a710c64d963, type: 3}
+  m_Name: Level_01_Inventory
+  m_EditorClassIdentifier: Assembly-CSharp::LevelInventory
+  objects:
+  - objectData: {fileID: 11400000, guid: f56a874c69d5c4342868d0d724fb8b2b, type: 2}
+    quantity: 3
+  - objectData: {fileID: 11400000, guid: 74cdb06058200bc42af26fa1ba921a9d, type: 2}
+    quantity: 2
+  - objectData: {fileID: 11400000, guid: fb0ee4591bb7a2143bf5c10d3cf09bd6, type: 2}
+    quantity: 1
