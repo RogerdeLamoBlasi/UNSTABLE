@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 2352866484378782614}
   - component: {fileID: 5268699952145168801}
   - component: {fileID: 826946579914526730}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: floor.002 (21)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -102,7 +102,7 @@ GameObject:
   - component: {fileID: 4642772774913651591}
   - component: {fileID: 6148497738629644667}
   - component: {fileID: 5621724292139019065}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: floor.002 (19)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -192,7 +192,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4456517758677503140}
   - component: {fileID: 8026298558968554915}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: MovingPlataform
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -240,7 +240,7 @@ GameObject:
   - component: {fileID: 5377215919780741176}
   - component: {fileID: 5704805380691509307}
   - component: {fileID: 241311390821963197}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: floor.002 (24)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -331,7 +331,7 @@ GameObject:
   - component: {fileID: 4117861166241568855}
   - component: {fileID: 3965664961927524816}
   - component: {fileID: 932382396436999152}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: floor.002 (20)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -422,7 +422,7 @@ GameObject:
   - component: {fileID: 4676476890794783010}
   - component: {fileID: 7350893847137546978}
   - component: {fileID: 3268758044755836663}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: floor.002 (22)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -514,7 +514,7 @@ GameObject:
   - component: {fileID: 4221208451203557692}
   - component: {fileID: 7486692589187985446}
   - component: {fileID: 9144387260339741098}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Base
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -631,7 +631,7 @@ GameObject:
   - component: {fileID: 714082542302253317}
   - component: {fileID: 8718566982580076104}
   - component: {fileID: 393585321182826897}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: floor.002 (23)
   m_TagString: Untagged
   m_Icon: {fileID: 0}

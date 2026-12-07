@@ -15,3 +15,4 @@ MonoBehaviour:
   objectName: Seta de salto
   prefab: {fileID: 4563039311945768119, guid: 4e714f1d186c07c43a7a756d67253e60, type: 3}
   icon: {fileID: 21300000, guid: bf773df76f3a30947ae9cb95fb0f7cb3, type: 3}
+  canSupportObjects: 0

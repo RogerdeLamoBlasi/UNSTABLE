@@ -6,4 +6,6 @@ public class PlaceableObject : ScriptableObject
     public string objectName;
     public GameObject prefab;
     public Sprite icon;
+    [Header("Placement")]
+    public bool canSupportObjects = true;
 }

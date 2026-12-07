@@ -130,7 +130,7 @@ GameObject:
   - component: {fileID: 46636942}
   - component: {fileID: 46636944}
   - component: {fileID: 46636943}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: floor.002 (9)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -317,7 +317,7 @@ GameObject:
   - component: {fileID: 115464835}
   - component: {fileID: 115464837}
   - component: {fileID: 115464836}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: floor.002 (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -409,7 +409,7 @@ GameObject:
   - component: {fileID: 227814208}
   - component: {fileID: 227814207}
   - component: {fileID: 227814206}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -814,7 +814,7 @@ GameObject:
   - component: {fileID: 253767570}
   - component: {fileID: 253767572}
   - component: {fileID: 253767571}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: floor.002 (05)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -905,7 +905,7 @@ GameObject:
   - component: {fileID: 299053726}
   - component: {fileID: 299053728}
   - component: {fileID: 299053727}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: floor.002 (16)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -996,7 +996,7 @@ GameObject:
   - component: {fileID: 387792318}
   - component: {fileID: 387792320}
   - component: {fileID: 387792319}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: floor.002 (06)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1087,7 +1087,7 @@ GameObject:
   - component: {fileID: 395182735}
   - component: {fileID: 395182737}
   - component: {fileID: 395182736}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: floor.002 (16)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1178,7 +1178,7 @@ GameObject:
   - component: {fileID: 440409683}
   - component: {fileID: 440409685}
   - component: {fileID: 440409684}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: floor.002 (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1269,7 +1269,7 @@ GameObject:
   - component: {fileID: 557375771}
   - component: {fileID: 557375773}
   - component: {fileID: 557375772}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: floor.002 (11)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1360,7 +1360,7 @@ GameObject:
   - component: {fileID: 591471880}
   - component: {fileID: 591471882}
   - component: {fileID: 591471881}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: floor.002 (9)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1451,7 +1451,7 @@ GameObject:
   - component: {fileID: 599146808}
   - component: {fileID: 599146810}
   - component: {fileID: 599146809}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: floor.002 (12)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1542,7 +1542,7 @@ GameObject:
   - component: {fileID: 647579442}
   - component: {fileID: 647579444}
   - component: {fileID: 647579443}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: floor.002 (18)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1633,7 +1633,7 @@ GameObject:
   - component: {fileID: 665917617}
   - component: {fileID: 665917619}
   - component: {fileID: 665917618}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: floor.002 (21)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1864,7 +1864,7 @@ GameObject:
   - component: {fileID: 744171674}
   - component: {fileID: 744171676}
   - component: {fileID: 744171675}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: floor.002 (17)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1955,7 +1955,7 @@ GameObject:
   - component: {fileID: 777468204}
   - component: {fileID: 777468206}
   - component: {fileID: 777468205}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: floor.002 (15)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2046,7 +2046,7 @@ GameObject:
   - component: {fileID: 889959211}
   - component: {fileID: 889959213}
   - component: {fileID: 889959212}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: floor.002 (11)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2199,7 +2199,7 @@ GameObject:
   - component: {fileID: 900072395}
   - component: {fileID: 900072397}
   - component: {fileID: 900072396}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: floor.002 (19)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2528,7 +2528,7 @@ GameObject:
   - component: {fileID: 1026972356}
   - component: {fileID: 1026972358}
   - component: {fileID: 1026972357}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: floor.002 (4)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2726,7 +2726,7 @@ GameObject:
   - component: {fileID: 1042542189}
   - component: {fileID: 1042542191}
   - component: {fileID: 1042542190}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: floor.002 (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2817,7 +2817,7 @@ GameObject:
   - component: {fileID: 1054250879}
   - component: {fileID: 1054250881}
   - component: {fileID: 1054250880}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: floor.002 (17)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2943,7 +2943,7 @@ GameObject:
   - component: {fileID: 1113793641}
   - component: {fileID: 1113793640}
   - component: {fileID: 1113793639}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Cube (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3054,7 +3054,7 @@ GameObject:
   - component: {fileID: 1140474602}
   - component: {fileID: 1140474604}
   - component: {fileID: 1140474603}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: floor.002 (24)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3145,7 +3145,7 @@ GameObject:
   - component: {fileID: 1154894872}
   - component: {fileID: 1154894874}
   - component: {fileID: 1154894873}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: floor.002 (12)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3236,7 +3236,7 @@ GameObject:
   - component: {fileID: 1172293153}
   - component: {fileID: 1172293155}
   - component: {fileID: 1172293154}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: floor.002 (13)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3364,8 +3364,8 @@ MonoBehaviour:
   mainCamera: {fileID: 1224294610}
   placementMask:
     serializedVersion: 2
-    m_Bits: 0
-  selectedObject: {fileID: 11400000, guid: f56a874c69d5c4342868d0d724fb8b2b, type: 2}
+    m_Bits: 8
+  selectedObject: {fileID: 0}
 --- !u!114 &1192264652
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3484,7 +3484,7 @@ GameObject:
   - component: {fileID: 1209606712}
   - component: {fileID: 1209606714}
   - component: {fileID: 1209606713}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: floor.002 (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3745,7 +3745,7 @@ GameObject:
   - component: {fileID: 1227801279}
   - component: {fileID: 1227801281}
   - component: {fileID: 1227801280}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: floor.002 (8)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3836,7 +3836,7 @@ GameObject:
   - component: {fileID: 1274897337}
   - component: {fileID: 1274897339}
   - component: {fileID: 1274897338}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: floor.002 (22)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3927,7 +3927,7 @@ GameObject:
   - component: {fileID: 1289873458}
   - component: {fileID: 1289873460}
   - component: {fileID: 1289873459}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: floor.002 (8)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4018,7 +4018,7 @@ GameObject:
   - component: {fileID: 1312850271}
   - component: {fileID: 1312850273}
   - component: {fileID: 1312850272}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: floor.002 (23)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4109,7 +4109,7 @@ GameObject:
   - component: {fileID: 1317054382}
   - component: {fileID: 1317054384}
   - component: {fileID: 1317054383}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: floor.002 (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4279,7 +4279,7 @@ GameObject:
   - component: {fileID: 1381756291}
   - component: {fileID: 1381756293}
   - component: {fileID: 1381756292}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: floor.002 (20)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4370,7 +4370,7 @@ GameObject:
   - component: {fileID: 1476435286}
   - component: {fileID: 1476435288}
   - component: {fileID: 1476435287}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: floor.002 (18)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4462,7 +4462,7 @@ GameObject:
   - component: {fileID: 1598866790}
   - component: {fileID: 1598866789}
   - component: {fileID: 1598866788}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Cube
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4573,7 +4573,7 @@ GameObject:
   - component: {fileID: 1632521285}
   - component: {fileID: 1632521287}
   - component: {fileID: 1632521286}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: floor.002 (15)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4801,7 +4801,7 @@ GameObject:
   - component: {fileID: 1740674257}
   - component: {fileID: 1740674259}
   - component: {fileID: 1740674258}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: floor.002 (4)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5019,7 +5019,7 @@ GameObject:
   - component: {fileID: 1822537407}
   - component: {fileID: 1822537409}
   - component: {fileID: 1822537408}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: floor.002 (10)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5185,7 +5185,7 @@ GameObject:
   - component: {fileID: 1872538242}
   - component: {fileID: 1872538244}
   - component: {fileID: 1872538243}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: floor.002 (14)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5276,7 +5276,7 @@ GameObject:
   - component: {fileID: 1883858324}
   - component: {fileID: 1883858326}
   - component: {fileID: 1883858325}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: floor.002 (7)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5367,7 +5367,7 @@ GameObject:
   - component: {fileID: 1927410562}
   - component: {fileID: 1927410564}
   - component: {fileID: 1927410563}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: floor.002 (14)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5458,7 +5458,7 @@ GameObject:
   - component: {fileID: 1950634029}
   - component: {fileID: 1950634031}
   - component: {fileID: 1950634030}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: floor.002 (5)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5549,7 +5549,7 @@ GameObject:
   - component: {fileID: 1994943911}
   - component: {fileID: 1994943913}
   - component: {fileID: 1994943912}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: floor.002 (07)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5640,7 +5640,7 @@ GameObject:
   - component: {fileID: 1999310882}
   - component: {fileID: 1999310884}
   - component: {fileID: 1999310883}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: floor.002 (10)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5731,7 +5731,7 @@ GameObject:
   - component: {fileID: 2014432398}
   - component: {fileID: 2014432400}
   - component: {fileID: 2014432399}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: floor.002 (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5822,7 +5822,7 @@ GameObject:
   - component: {fileID: 2022107077}
   - component: {fileID: 2022107079}
   - component: {fileID: 2022107078}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: floor.002 (13)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5970,7 +5970,7 @@ GameObject:
   - component: {fileID: 2131734644}
   - component: {fileID: 2131734646}
   - component: {fileID: 2131734645}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: floor.002 (6)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6098,9 +6098,21 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3456634122561254802, guid: 025250d8e1a4ecb4c96c69c6955349d1, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8661922982978456490, guid: 025250d8e1a4ecb4c96c69c6955349d1, type: 3}
       propertyPath: m_Name
       value: Stairs
+      objectReference: {fileID: 0}
+    - target: {fileID: 8661922982978456490, guid: 025250d8e1a4ecb4c96c69c6955349d1, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8731068253942504581, guid: 025250d8e1a4ecb4c96c69c6955349d1, type: 3}
+      propertyPath: m_Layer
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

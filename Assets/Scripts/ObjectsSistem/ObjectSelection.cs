@@ -1,7 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
-using System.Collections.Generic;
 
 public class ObjectSelection : MonoBehaviour
 {
@@ -10,23 +9,32 @@ public class ObjectSelection : MonoBehaviour
     public GameObject objectCardPrefab;
     public Transform objectsContainer;
 
-    private List<PlaceableObject> availableObjects = new List<PlaceableObject>();
+    private GameObject selectedCard;
 
     void Start()
     {
+        objectPlacement.ObjectPlaced += ConsumeSelectedCard;
         GenerateCards();
     }
-
     void GenerateCards()
     {
         foreach (InventoryEntry entry in levelInventory.objects)
         {
+            if (entry.objectData == null)
+                continue;
+
             for (int i = 0; i < entry.quantity; i++)
             {
-                GameObject card = Instantiate(objectCardPrefab, objectsContainer);
+                GameObject card = Instantiate(
+                    objectCardPrefab,
+                    objectsContainer
+                );
 
-                Image icon = card.transform.Find("ObjectIcon").GetComponent<Image>();
-                TMP_Text objectName = card.transform.Find("ObjectName").GetComponent<TMP_Text>();
+                Image icon = card.transform.Find("ObjectIcon")
+                    .GetComponent<Image>();
+
+                TMP_Text objectName = card.transform.Find("ObjectName")
+                    .GetComponent<TMP_Text>();
 
                 icon.sprite = entry.objectData.icon;
                 objectName.text = entry.objectData.objectName;
@@ -35,11 +43,19 @@ public class ObjectSelection : MonoBehaviour
 
                 card.GetComponent<Button>().onClick.AddListener(() =>
                 {
+                    selectedCard = card;
                     objectPlacement.SelectObject(objectData);
                 });
-
-                availableObjects.Add(objectData);
             }
+        }
+    }
+
+    void ConsumeSelectedCard()
+    {
+        if (selectedCard != null)
+        {
+            Destroy(selectedCard);
+            selectedCard = null;
         }
     }
 }
