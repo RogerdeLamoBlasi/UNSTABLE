@@ -48,4 +48,9 @@ public class GameModeManager : MonoBehaviour
 
         editorCanvas.SetActive(editorMode);
     }
+
+    void Start()
+    {
+        SetEditorMode(true);
+    }
 }

@@ -698,7 +698,6 @@ RectTransform:
   m_Children:
   - {fileID: 1084015475}
   - {fileID: 2004429372}
-  - {fileID: 1645845777}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -874,8 +873,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MainMenuManager
   mainMenuPanel: {fileID: 1084015474}
   levelSelectionPanel: {fileID: 2004429371}
-  level1Scene: Level1
-  level2Scene: Level2
+  level1Scene: Level_1
+  level2Scene: Level_2
 --- !u!4 &771542176
 Transform:
   m_ObjectHideFlags: 0
@@ -1183,6 +1182,7 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 1645845777}
   - {fileID: 1769397369}
   - {fileID: 1208272791}
   - {fileID: 1854470518}
@@ -1896,17 +1896,17 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1645845776}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 426354194}
+  m_Father: {fileID: 1084015475}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_SizeDelta: {x: 1820, y: 980}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1645845778
 MonoBehaviour:
