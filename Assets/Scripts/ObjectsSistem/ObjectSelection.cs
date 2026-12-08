@@ -50,6 +50,20 @@ public class ObjectSelection : MonoBehaviour
         }
     }
 
+    public void ResetInventory()
+    {
+        objectPlacement.CancelPlacement();
+        selectedCard = null;
+
+        foreach (Transform child in objectsContainer)
+        {
+            child.gameObject.SetActive(false);
+            Destroy(child.gameObject);
+        }
+        GenerateCards();
+    }
+
+
     void ConsumeSelectedCard()
     {
         if (selectedCard != null)

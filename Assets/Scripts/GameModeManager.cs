@@ -12,9 +12,10 @@ public class GameModeManager : MonoBehaviour
     public ObjectPlacement objectPlacement;
 
     private bool editorMode;
+    public bool IsEditorMode => editorMode;
 
 
-void Update()
+    void Update()
     {
         if (Keyboard.current != null &&
             Keyboard.current.tabKey.wasPressedThisFrame)
@@ -23,9 +24,17 @@ void Update()
         }
     }
 
-    void ToggleMode()
+    public void ToggleMode()
     {
-        editorMode = !editorMode;
+        SetEditorMode(!editorMode);
+    }
+
+    public void SetEditorMode(bool value)
+    {
+        if (editorMode == value)
+            return;
+
+        editorMode = value;
 
         if (!editorMode)
         {

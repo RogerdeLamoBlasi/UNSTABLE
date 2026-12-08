@@ -39,6 +39,13 @@ public class PlayerMovement : MonoBehaviour
         velocity.y = force;
     }
 
+    public void ResetMovement()
+    {
+        movementInput = Vector2.zero;
+        velocity = Vector3.zero;
+        jumpPressed = false;
+    }
+
     void Update()
     {
         float currentSpeed = controller.isGrounded
