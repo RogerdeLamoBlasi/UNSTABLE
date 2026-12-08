@@ -1747,6 +1747,7 @@ MonoBehaviour:
   playerMovement: {fileID: 2093793715608723828}
   playerInput: {fileID: 2093793715608723826}
   editorCanvas: {fileID: 1681842405}
+  objectPlacement: {fileID: 1192264651}
 --- !u!4 &673029492
 Transform:
   m_ObjectHideFlags: 0
@@ -3366,6 +3367,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 8
   selectedObject: {fileID: 0}
+  previewDistance: 10
 --- !u!114 &1192264652
 MonoBehaviour:
   m_ObjectHideFlags: 0

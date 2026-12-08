@@ -207,6 +207,17 @@ public class ObjectPlacement : MonoBehaviour
         foreach (Transform child in obj.transform)
             SetLayerRecursively(child.gameObject, layer);
     }
+    public void CancelPlacement()
+    {
+        if (previewObject != null)
+            Destroy(previewObject);
+
+        previewObject = null;
+        placementPoint = null;
+        previewColliders = null;
+        previewRenderers = null;
+        selectedObject = null;
+    }
 
     public void SelectObject(PlaceableObject objectData)
     {

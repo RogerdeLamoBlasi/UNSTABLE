@@ -9,10 +9,12 @@ public class GameModeManager : MonoBehaviour
     public PlayerMovement playerMovement;
     public PlayerInput playerInput;
     public GameObject editorCanvas;
+    public ObjectPlacement objectPlacement;
 
     private bool editorMode;
 
-    void Update()
+
+void Update()
     {
         if (Keyboard.current != null &&
             Keyboard.current.tabKey.wasPressedThisFrame)
@@ -24,6 +26,11 @@ public class GameModeManager : MonoBehaviour
     void ToggleMode()
     {
         editorMode = !editorMode;
+
+        if (!editorMode)
+        {
+            objectPlacement.CancelPlacement();
+        }
 
         playerCamera.enabled = !editorMode;
         editorCamera.enabled = editorMode;
