@@ -219,9 +219,16 @@ public class ObjectPlacement : MonoBehaviour
             return;
 
         movingObject = obj;
+        Vector3 originalPosition = obj.transform.position;
+        Quaternion originalRotation = obj.transform.rotation;
         movingObject.SetActive(false);
 
         previewObject = Instantiate(movingObject);
+        previewObject.transform.SetPositionAndRotation(
+            originalPosition,
+            originalRotation
+        );
+
         previewObject.SetActive(true);
         placementPoint = previewObject.transform.Find("PlacementPoint");
         previewColliders = previewObject.GetComponentsInChildren<Collider>();
