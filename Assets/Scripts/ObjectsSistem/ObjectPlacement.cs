@@ -86,9 +86,6 @@ public class ObjectPlacement : MonoBehaviour
 
     bool HasOverlappingObjects(RaycastHit hit)
     {
-        PlacedObjectInfo supportInfo =
-            hit.collider.GetComponentInParent<PlacedObjectInfo>();
-
         foreach (Collider previewCollider in previewColliders)
         {
             if (previewCollider == null || !previewCollider.enabled ||
@@ -106,14 +103,6 @@ public class ObjectPlacement : MonoBehaviour
             foreach (Collider other in nearby)
             {
                 if (other == null)
-                    continue;
-
-                if (other == hit.collider)
-                    continue;
-
-                if (supportInfo != null &&
-                    (other.transform == supportInfo.transform ||
-                     other.transform.IsChildOf(supportInfo.transform)))
                     continue;
 
                 if (Physics.ComputePenetration(
