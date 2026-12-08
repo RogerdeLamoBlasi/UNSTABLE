@@ -12,16 +12,20 @@ public class ObjectPlacement : MonoBehaviour
     public float previewDistance = 10f;
 
     private GameObject previewObject;
+    private GameObject movingObject;
     private Transform placementPoint;
     private Collider[] previewColliders;
     private Renderer[] previewRenderers;
     private bool lastValidState;
-
-
+    private bool deleteMode;
 
     void Update()
     {
-        if (previewObject == null || Mouse.current == null || mainCamera == null)
+        if (Mouse.current == null || mainCamera == null)
+            return;
+
+        if (EventSystem.current != null &&
+            EventSystem.current.IsPointerOverGameObject())
             return;
 
         Ray ray = mainCamera.ScreenPointToRay(
@@ -35,6 +39,27 @@ public class ObjectPlacement : MonoBehaviour
             Physics.DefaultRaycastLayers,
             QueryTriggerInteraction.Ignore
         );
+        if (previewObject == null)
+        {
+            if (Mouse.current.leftButton.wasPressedThisFrame && hasHit)
+            {
+                PlacedObjectInfo info =
+                    hit.collider.GetComponentInParent<PlacedObjectInfo>();
+
+                if (info != null)
+                {
+                    if (deleteMode)
+                    {
+                        Destroy(info.gameObject);
+                    }
+                    else
+                    {
+                        BeginMove(info.gameObject);
+                    }
+                }
+            }
+            return;
+        }
 
         Vector3 targetPoint = hasHit
             ? hit.point
@@ -43,17 +68,12 @@ public class ObjectPlacement : MonoBehaviour
         Vector3 pointOffset = placementPoint != null
             ? previewObject.transform.TransformVector(placementPoint.localPosition)
             : Vector3.zero;
-
         previewObject.transform.position = targetPoint - pointOffset;
         previewObject.SetActive(true);
 
-        bool pointerOverUI = EventSystem.current != null &&
-            EventSystem.current.IsPointerOverGameObject();
-
         bool validPosition = hasHit &&
             IsValidSurface(hit) &&
-            !pointerOverUI &&
-            !HasOverlappingObjects(hit);
+            !HasOverlappingObjects();
 
         SetPreviewAppearance(validPosition);
 
@@ -84,7 +104,7 @@ public class ObjectPlacement : MonoBehaviour
         return info != null && info.canSupportObjects;
     }
 
-    bool HasOverlappingObjects(RaycastHit hit)
+    bool HasOverlappingObjects()
     {
         foreach (Collider previewCollider in previewColliders)
         {
@@ -95,14 +115,14 @@ public class ObjectPlacement : MonoBehaviour
             Collider[] nearby = Physics.OverlapBox(
                 previewCollider.bounds.center,
                 previewCollider.bounds.extents,
-                Quaternion.identity,
+                previewCollider.transform.rotation,
                 Physics.DefaultRaycastLayers,
                 QueryTriggerInteraction.Ignore
             );
 
             foreach (Collider other in nearby)
             {
-                if (other == null)
+                if (other == null || other.transform.IsChildOf(previewObject.transform))
                     continue;
 
                 if (Physics.ComputePenetration(
@@ -120,7 +140,6 @@ public class ObjectPlacement : MonoBehaviour
                 }
             }
         }
-
         return false;
     }
 
@@ -144,10 +163,8 @@ public class ObjectPlacement : MonoBehaviour
             {
                 MaterialPropertyBlock block = new MaterialPropertyBlock();
                 renderer.GetPropertyBlock(block);
-
                 block.SetColor("_BaseColor", Color.red);
                 block.SetColor("_Color", Color.red);
-
                 renderer.SetPropertyBlock(block);
             }
         }
@@ -155,20 +172,6 @@ public class ObjectPlacement : MonoBehaviour
 
     void PlaceObject(RaycastHit hit)
     {
-        GameObject placedObject = Instantiate(
-            selectedObject.prefab,
-            previewObject.transform.position,
-            previewObject.transform.rotation
-        );
-
-        PlacedObjectInfo info =
-            placedObject.GetComponent<PlacedObjectInfo>();
-
-        if (info == null)
-            info = placedObject.AddComponent<PlacedObjectInfo>();
-
-        info.canSupportObjects = selectedObject.canSupportObjects;
-
         PlacedObjectInfo parentInfo =
             hit.collider.GetComponentInParent<PlacedObjectInfo>();
 
@@ -176,31 +179,68 @@ public class ObjectPlacement : MonoBehaviour
             ? parentInfo.transform
             : hit.collider.transform;
 
-        placedObject.transform.SetParent(parent, true);
+        if (movingObject != null)
+        {
+            movingObject.transform.SetPositionAndRotation(
+                previewObject.transform.position,
+                previewObject.transform.rotation
+            );
+            movingObject.transform.SetParent(parent, true);
+            movingObject.SetActive(true);
+            movingObject = null;
+        }
+        else
+        {
+            GameObject placedObject = Instantiate(
+                selectedObject.prefab,
+                previewObject.transform.position,
+                previewObject.transform.rotation
+            );
+
+            PlacedObjectInfo info =
+                placedObject.GetComponent<PlacedObjectInfo>();
+
+            if (info == null)
+                info = placedObject.AddComponent<PlacedObjectInfo>();
+
+            info.canSupportObjects = selectedObject.canSupportObjects;
+            placedObject.transform.SetParent(parent, true);
+
+            ObjectPlaced?.Invoke();
+        }
 
         Destroy(previewObject);
+        ClearPreview();
+    }
 
-        previewObject = null;
-        placementPoint = null;
-        previewColliders = null;
-        previewRenderers = null;
-        selectedObject = null;
+    void BeginMove(GameObject obj)
+    {
+        if (obj == null)
+            return;
 
-        ObjectPlaced?.Invoke();
+        movingObject = obj;
+        movingObject.SetActive(false);
+
+        previewObject = Instantiate(movingObject);
+        previewObject.SetActive(true);
+        placementPoint = previewObject.transform.Find("PlacementPoint");
+        previewColliders = previewObject.GetComponentsInChildren<Collider>();
+        previewRenderers = previewObject.GetComponentsInChildren<Renderer>();
+
+        SetLayerRecursively(previewObject, 2);
+        lastValidState = true;
+        SetPreviewAppearance(false);
     }
 
     void SetLayerRecursively(GameObject obj, int layer)
     {
         obj.layer = layer;
-
         foreach (Transform child in obj.transform)
             SetLayerRecursively(child.gameObject, layer);
     }
-    public void CancelPlacement()
-    {
-        if (previewObject != null)
-            Destroy(previewObject);
 
+    void ClearPreview()
+    {
         previewObject = null;
         placementPoint = null;
         previewColliders = null;
@@ -208,28 +248,56 @@ public class ObjectPlacement : MonoBehaviour
         selectedObject = null;
     }
 
-    public void SelectObject(PlaceableObject objectData)
+    public void CancelPlacement()
     {
         if (previewObject != null)
             Destroy(previewObject);
 
-        previewObject = null;
-        placementPoint = null;
+        if (movingObject != null)
+        {
+            movingObject.SetActive(true);
+            movingObject = null;
+        }
+
+        ClearPreview();
+    }
+
+    public void SelectObject(PlaceableObject objectData)
+    {
+        CancelPlacement();
         selectedObject = objectData;
 
         if (selectedObject == null || selectedObject.prefab == null)
             return;
 
         previewObject = Instantiate(selectedObject.prefab);
-
         placementPoint = previewObject.transform.Find("PlacementPoint");
-
         previewColliders = previewObject.GetComponentsInChildren<Collider>();
         previewRenderers = previewObject.GetComponentsInChildren<Renderer>();
 
         SetLayerRecursively(previewObject, 2);
-
         lastValidState = true;
         SetPreviewAppearance(false);
+    }
+
+    public void ToggleDeleteMode()
+    {
+        deleteMode = !deleteMode;
+
+        if (deleteMode)
+            CancelPlacement();
+    }
+
+    public bool IsDeleteMode()
+    {
+        return deleteMode;
+    }
+
+    public void SetDeleteMode(bool value)
+    {
+        deleteMode = value;
+
+        if (deleteMode)
+            CancelPlacement();
     }
 }

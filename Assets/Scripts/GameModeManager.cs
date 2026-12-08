@@ -10,19 +10,10 @@ public class GameModeManager : MonoBehaviour
     public PlayerInput playerInput;
     public GameObject editorCanvas;
     public ObjectPlacement objectPlacement;
-
-    private bool editorMode;
     public bool IsEditorMode => editorMode;
 
+    private bool editorMode;
 
-    void Update()
-    {
-        if (Keyboard.current != null &&
-            Keyboard.current.tabKey.wasPressedThisFrame)
-        {
-            ToggleMode();
-        }
-    }
 
     public void ToggleMode()
     {

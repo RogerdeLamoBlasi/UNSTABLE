@@ -90,6 +90,21 @@ public class PauseManager : MonoBehaviour
     public void ReturnToEditor()
     {
         gameModeManager.SetEditorMode(true);
+        CharacterController controller =
+            player.GetComponent<CharacterController>();
+
+        if (controller != null)
+            controller.enabled = false;
+
+        player.transform.SetPositionAndRotation(
+            playerSpawnPoint.position,
+            playerSpawnPoint.rotation
+        );
+
+        if (controller != null)
+            controller.enabled = true;
+
+        playerMovement.ResetMovement();
         ContinueGame();
     }
 

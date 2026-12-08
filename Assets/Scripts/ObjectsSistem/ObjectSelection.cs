@@ -8,14 +8,20 @@ public class ObjectSelection : MonoBehaviour
     public LevelInventory levelInventory;
     public GameObject objectCardPrefab;
     public Transform objectsContainer;
+    public Button deleteButton;
+    public GameModeManager gameModeManager;
 
     private GameObject selectedCard;
+    private Color normalDeleteColor = new Color(0.65f, 0.12f, 0.15f);
+    private Color activeDeleteColor = new Color(1f, 0.05f, 0.05f);
 
     void Start()
     {
         objectPlacement.ObjectPlaced += ConsumeSelectedCard;
         GenerateCards();
+        UpdateDeleteButton();
     }
+
     void GenerateCards()
     {
         foreach (InventoryEntry entry in levelInventory.objects)
@@ -40,14 +46,45 @@ public class ObjectSelection : MonoBehaviour
                 objectName.text = entry.objectData.objectName;
 
                 PlaceableObject objectData = entry.objectData;
-
                 card.GetComponent<Button>().onClick.AddListener(() =>
                 {
+                    objectPlacement.SetDeleteMode(false);
+                    UpdateDeleteButton();
                     selectedCard = card;
                     objectPlacement.SelectObject(objectData);
                 });
             }
         }
+    }
+
+    public void ToggleDeleteMode()
+    {
+        objectPlacement.ToggleDeleteMode();
+        selectedCard = null;
+        UpdateDeleteButton();
+    }
+
+    void UpdateDeleteButton()
+    {
+        if (deleteButton == null)
+            return;
+        Image image = deleteButton.targetGraphic as Image;
+
+        if (image != null)
+        {
+            image.color = objectPlacement.IsDeleteMode()
+                ? activeDeleteColor
+                : normalDeleteColor;
+        }
+    }
+
+    public void Play()
+    {
+        objectPlacement.CancelPlacement();
+        objectPlacement.SetDeleteMode(false);
+        UpdateDeleteButton();
+        selectedCard = null;
+        gameModeManager.SetEditorMode(false);
     }
 
     public void ResetInventory()
@@ -57,12 +94,10 @@ public class ObjectSelection : MonoBehaviour
 
         foreach (Transform child in objectsContainer)
         {
-            child.gameObject.SetActive(false);
             Destroy(child.gameObject);
         }
         GenerateCards();
     }
-
 
     void ConsumeSelectedCard()
     {
