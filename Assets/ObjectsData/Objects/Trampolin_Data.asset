@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 34e85c07d560d8c409a1a4e68b1d6e13, type: 3}
   m_Name: Trampolin_Data
   m_EditorClassIdentifier: Assembly-CSharp::PlaceableObject
-  objectName: Seta de salto
+  objectName: Jump Mushroom
   prefab: {fileID: 4563039311945768119, guid: 4e714f1d186c07c43a7a756d67253e60, type: 3}
   icon: {fileID: 21300000, guid: bf773df76f3a30947ae9cb95fb0f7cb3, type: 3}
   canSupportObjects: 0
