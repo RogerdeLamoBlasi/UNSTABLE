@@ -9,6 +9,7 @@ public class ObjectPlacement : MonoBehaviour
     public LayerMask placementMask;
     public PlaceableObject selectedObject;
     public event Action ObjectPlaced;
+    public event Action<PlaceableObject> ObjectDeleted;
     public float previewDistance = 10f;
 
     private GameObject previewObject;
@@ -50,7 +51,13 @@ public class ObjectPlacement : MonoBehaviour
                 {
                     if (deleteMode)
                     {
+                        PlaceableObject objectData = info.objectData;
                         Destroy(info.gameObject);
+
+                        if (objectData != null)
+                        {
+                            ObjectDeleted?.Invoke(objectData);
+                        }
                     }
                     else
                     {
@@ -204,6 +211,7 @@ public class ObjectPlacement : MonoBehaviour
                 info = placedObject.AddComponent<PlacedObjectInfo>();
 
             info.canSupportObjects = selectedObject.canSupportObjects;
+            info.objectData = selectedObject;
             placedObject.transform.SetParent(parent, true);
 
             ObjectPlaced?.Invoke();
@@ -213,28 +221,29 @@ public class ObjectPlacement : MonoBehaviour
         ClearPreview();
     }
 
+
     void BeginMove(GameObject obj)
     {
         if (obj == null)
             return;
 
         movingObject = obj;
-        Vector3 originalPosition = obj.transform.position;
-        Quaternion originalRotation = obj.transform.rotation;
         movingObject.SetActive(false);
 
         previewObject = Instantiate(movingObject);
-        previewObject.transform.SetPositionAndRotation(
-            originalPosition,
-            originalRotation
-        );
+
+        // Recuperar el tamaño real que tenía el objeto en la escena.
+        previewObject.transform.SetParent(null, true);
+        previewObject.transform.localScale = movingObject.transform.lossyScale;
 
         previewObject.SetActive(true);
+
         placementPoint = previewObject.transform.Find("PlacementPoint");
         previewColliders = previewObject.GetComponentsInChildren<Collider>();
         previewRenderers = previewObject.GetComponentsInChildren<Renderer>();
 
         SetLayerRecursively(previewObject, 2);
+
         lastValidState = true;
         SetPreviewAppearance(false);
     }

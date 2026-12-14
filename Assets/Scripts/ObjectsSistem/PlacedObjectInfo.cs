@@ -2,5 +2,6 @@ using UnityEngine;
 
 public class PlacedObjectInfo : MonoBehaviour
 {
-    public bool canSupportObjects;
+    public bool canSupportObjects = true;
+    public PlaceableObject objectData;
 }

@@ -18,6 +18,8 @@ public class ObjectSelection : MonoBehaviour
     void Start()
     {
         objectPlacement.ObjectPlaced += ConsumeSelectedCard;
+        objectPlacement.ObjectDeleted += ReturnDeletedObject;
+
         GenerateCards();
         UpdateDeleteButton();
     }
@@ -31,30 +33,40 @@ public class ObjectSelection : MonoBehaviour
 
             for (int i = 0; i < entry.quantity; i++)
             {
-                GameObject card = Instantiate(
-                    objectCardPrefab,
-                    objectsContainer
-                );
-
-                Image icon = card.transform.Find("ObjectIcon")
-                    .GetComponent<Image>();
-
-                TMP_Text objectName = card.transform.Find("ObjectName")
-                    .GetComponent<TMP_Text>();
-
-                icon.sprite = entry.objectData.icon;
-                objectName.text = entry.objectData.objectName;
-
-                PlaceableObject objectData = entry.objectData;
-                card.GetComponent<Button>().onClick.AddListener(() =>
-                {
-                    objectPlacement.SetDeleteMode(false);
-                    UpdateDeleteButton();
-                    selectedCard = card;
-                    objectPlacement.SelectObject(objectData);
-                });
+                CreateCard(entry.objectData);
             }
         }
+    }
+
+    void CreateCard(PlaceableObject objectData)
+    {
+        GameObject card = Instantiate(
+            objectCardPrefab,
+            objectsContainer
+        );
+
+        Image icon = card.transform.Find("ObjectIcon")
+            .GetComponent<Image>();
+
+        TMP_Text objectName = card.transform.Find("ObjectName")
+            .GetComponent<TMP_Text>();
+
+        icon.sprite = objectData.icon;
+        objectName.text = objectData.objectName;
+
+        card.GetComponent<Button>().onClick.AddListener(() =>
+        {
+            objectPlacement.SetDeleteMode(false);
+            UpdateDeleteButton();
+
+            selectedCard = card;
+            objectPlacement.SelectObject(objectData);
+        });
+    }
+
+    void ReturnDeletedObject(PlaceableObject objectData)
+    {
+        CreateCard(objectData);
     }
 
     public void ToggleDeleteMode()
