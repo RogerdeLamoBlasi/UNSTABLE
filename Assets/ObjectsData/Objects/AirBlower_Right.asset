@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 34e85c07d560d8c409a1a4e68b1d6e13, type: 3}
+  m_Name: AirBlower_Right
+  m_EditorClassIdentifier: Assembly-CSharp::PlaceableObject
+  objectName: Air Blower Right
+  prefab: {fileID: 5198838784260532343, guid: 54de6f280bf503647a0b392c4820b79c, type: 3}
+  icon: {fileID: 21300000, guid: cfeff9b838e5b7246a641fec64c12a4f, type: 3}
+  canSupportObjects: 0

@@ -15,6 +15,7 @@ public class PlayerMovement : MonoBehaviour
     private Vector2 movementInput;
     private Vector3 velocity;
     private bool jumpPressed;
+    private float windSpeed;
 
     void Start()
     {
@@ -39,6 +40,11 @@ public class PlayerMovement : MonoBehaviour
         velocity.y = force;
     }
 
+    public void SetWind(float speed)
+    {
+        windSpeed = speed;
+    }
+
     public void ResetMovement()
     {
         movementInput = Vector2.zero;
@@ -61,6 +67,8 @@ public class PlayerMovement : MonoBehaviour
         movement = Vector3.ClampMagnitude(movement, 1);
 
         Vector3 displacement = movement * currentSpeed * Time.deltaTime;
+
+        displacement.x += windSpeed * Time.deltaTime;
 
         float targetZ = Mathf.Clamp(
             transform.position.z + displacement.z,

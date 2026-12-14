@@ -14,8 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LevelInventory
   objects:
   - objectData: {fileID: 11400000, guid: f56a874c69d5c4342868d0d724fb8b2b, type: 2}
-    quantity: 3
+    quantity: 2
   - objectData: {fileID: 11400000, guid: 74cdb06058200bc42af26fa1ba921a9d, type: 2}
     quantity: 2
   - objectData: {fileID: 11400000, guid: fb0ee4591bb7a2143bf5c10d3cf09bd6, type: 2}
+    quantity: 1
+  - objectData: {fileID: 11400000, guid: ef76b12f241ce0c48b4bb92a5d1e4357, type: 2}
     quantity: 1
