@@ -16,17 +16,23 @@ public class PlayerMovement : MonoBehaviour
     private Vector3 velocity;
     private bool jumpPressed;
     private float windSpeed;
+    private float coyoteTime = 0.15f;
+    private float coyoteCounter;
+    private float jumpBufferTime = 0.15f;
+    private float jumpBufferCounter;
 
     void Start()
     {
         controller = GetComponent<CharacterController>();
     }
 
+    // Detectar el movimiento del jugador desde el Input System
     public void OnMove(InputValue value)
     {
         movementInput = value.Get<Vector2>();
     }
 
+    // Detectar si el jugador ha presionado el botón de salto
     public void OnJump(InputValue value)
     {
         if (value.isPressed)
@@ -35,26 +41,53 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
+    // Impulso vertical al jugador al rebotar en la seta
     public void Bounce(float force)
     {
         velocity.y = force;
     }
 
+    // Establecer la velocidad del viento desde el AirBlower
     public void SetWind(float speed)
     {
         windSpeed = speed;
     }
 
+    // Reiniciar el movimiento del jugador
     public void ResetMovement()
     {
         movementInput = Vector2.zero;
         velocity = Vector3.zero;
         jumpPressed = false;
+        coyoteCounter = 0;
+        jumpBufferCounter = 0;
     }
 
     void Update()
     {
-        float currentSpeed = controller.isGrounded
+        // Comprobar si el jugador está en el suelo para permitir saltar y coyote time
+        bool grounded = controller.isGrounded;
+
+        if (grounded)
+        {
+            coyoteCounter = coyoteTime;
+        }
+        else
+        {
+            coyoteCounter -= Time.deltaTime;
+        }
+
+        if (jumpPressed)
+        {
+            jumpBufferCounter = jumpBufferTime;
+        }
+        else
+        {
+            jumpBufferCounter -= Time.deltaTime;
+        }
+
+        // Calcular la velocidad actual del jugador dependiendo si está en el aire o en el suelo
+        float currentSpeed = grounded
             ? speed
             : speed * airSpeedMultiplier;
 
@@ -64,12 +97,14 @@ public class PlayerMovement : MonoBehaviour
             movementInput.y
         );
 
+        // Limitar la magnitud del movimiento a 1 para evitar que el jugador se mueva más rápido en diagonal
         movement = Vector3.ClampMagnitude(movement, 1);
 
         Vector3 displacement = movement * currentSpeed * Time.deltaTime;
 
         displacement.x += windSpeed * Time.deltaTime;
 
+        // Limitar el movimiento del jugador en el eje Z para que no salga del área de juego
         float targetZ = Mathf.Clamp(
             transform.position.z + displacement.z,
             minZ,
@@ -78,19 +113,20 @@ public class PlayerMovement : MonoBehaviour
 
         displacement.z = targetZ - transform.position.z;
 
-        if (controller.isGrounded)
+        // Aplicar la gravedad y el salto al jugador
+        if (grounded && velocity.y < 0)
         {
-            if (velocity.y < 0)
-            {
-                velocity.y = -2;
-            }
-
-            if (jumpPressed)
-            {
-                velocity.y = jumpForce;
-            }
+            velocity.y = -2;
         }
 
+        if (jumpBufferCounter > 0 && coyoteCounter > 0)
+        {
+            velocity.y = jumpForce;
+            jumpBufferCounter = 0;
+            coyoteCounter = 0;
+        }
+
+        // Resetear el estado del salto para que no se mantenga presionado
         jumpPressed = false;
 
         if (velocity.y < 0)
