@@ -20,6 +20,7 @@ public class SwingRope : MonoBehaviour
     private Vector3 previousGrabPosition;
     private Transform[] ropeJoints;
     private Vector3[] jointStartPositions;
+    private Quaternion[] jointStartRotations;
 
     public Vector3 GrabPosition { get; private set; }
     public Vector3 GrabVelocity { get; private set; }
@@ -33,18 +34,23 @@ public class SwingRope : MonoBehaviour
 
         foreach (Transform obj in allObjects)
         {
-            if (obj.name.StartsWith("Joint"))
+            Debug.Log("Objeto encontrado: " + obj.name);
+
+            if (obj.name.ToLower().Contains("joint"))
             {
                 joints.Add(obj);
             }
         }
 
         ropeJoints = joints.ToArray();
+        Debug.Log("Joints encontrados: " + ropeJoints.Length);
         jointStartPositions = new Vector3[ropeJoints.Length];
+        jointStartRotations = new Quaternion[ropeJoints.Length];
 
         for (int i = 0; i < ropeJoints.Length; i++)
         {
             jointStartPositions[i] = ropeJoints[i].localPosition;
+            jointStartRotations[i] = ropeJoints[i].localRotation;
         }
 
         angle = startAngle;
@@ -118,17 +124,16 @@ public class SwingRope : MonoBehaviour
         for (int i = 0; i < ropeJoints.Length; i++)
         {
             float t = (float)i / (ropeJoints.Length - 1);
-
-            float jointAngle = angle * t;
+            float jointAngle = -angle * t;
 
             Quaternion rotation = Quaternion.Euler(
                 0f,
                 0f,
-                -jointAngle * Mathf.Rad2Deg
+                jointAngle * Mathf.Rad2Deg
             );
 
             ropeJoints[i].localRotation =
-                Quaternion.Euler(0f, 0f, -jointAngle * Mathf.Rad2Deg);
+                jointStartRotations[i] * rotation;
         }
     }
 
