@@ -20,7 +20,6 @@ public class ObjectSelection : MonoBehaviour
         objectPlacement.ObjectPlaced += ConsumeSelectedCard;
         objectPlacement.ObjectDeleted += ReturnDeletedObject;
 
-        GenerateCards();
         UpdateDeleteButton();
     }
 
@@ -62,6 +61,14 @@ public class ObjectSelection : MonoBehaviour
             selectedCard = card;
             objectPlacement.SelectObject(objectData);
         });
+    }
+
+    public void CollectObject(PlaceableObject objectData)
+    {
+        if (objectData == null)
+            return;
+
+        CreateCard(objectData);
     }
 
     void ReturnDeletedObject(PlaceableObject objectData)
