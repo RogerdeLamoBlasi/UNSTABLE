@@ -10,6 +10,7 @@ public class PlayerMovement : MonoBehaviour
     public float airSpeedMultiplier = 1.3f;
     public float minZ = -2.7f;
     public float maxZ = 2.7f;
+    public float HorizontalInput => movementInput.x;
 
     private CharacterController controller;
     private Vector2 movementInput;
@@ -20,6 +21,8 @@ public class PlayerMovement : MonoBehaviour
     private float coyoteCounter;
     private float jumpBufferTime = 0.15f;
     private float jumpBufferCounter;
+    private bool externalControl;
+   
 
     void Start()
     {
@@ -35,7 +38,7 @@ public class PlayerMovement : MonoBehaviour
     // Detectar si el jugador ha presionado el botón de salto
     public void OnJump(InputValue value)
     {
-        if (value.isPressed)
+        if (value.isPressed && !externalControl)
         {
             jumpPressed = true;
         }
@@ -53,6 +56,22 @@ public class PlayerMovement : MonoBehaviour
         windSpeed = speed;
     }
 
+    // Permitir o deshabilitar el control del jugador desde el Input System
+    public void SetExternalControl(bool value)
+    {
+        externalControl = value;
+        if (value)
+        {
+            jumpPressed = false;
+            jumpBufferCounter = 0;
+            velocity = Vector3.zero;
+        }
+    }
+    public void SetVelocity(Vector3 newVelocity)
+    {
+        velocity = newVelocity;
+    }
+
     // Reiniciar el movimiento del jugador
     public void ResetMovement()
     {
@@ -65,6 +84,10 @@ public class PlayerMovement : MonoBehaviour
 
     void Update()
     {
+        // Si el jugador está bajo control externo, no procesar el movimiento
+        if (externalControl)
+            return;
+
         // Comprobar si el jugador está en el suelo para permitir saltar y coyote time
         bool grounded = controller.isGrounded;
 

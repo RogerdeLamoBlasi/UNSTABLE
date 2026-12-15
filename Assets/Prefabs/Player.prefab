@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 2176887335693573}
   - component: {fileID: 3194860278309865627}
   - component: {fileID: 5413845279776519790}
+  - component: {fileID: 5785786563768115311}
   - component: {fileID: 4239983137333211280}
   m_Layer: 0
   m_Name: Player
@@ -27,7 +28,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2402576023227473394}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -12.61, y: -0.71, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -79,6 +80,23 @@ CharacterController:
   m_SkinWidth: 0.08
   m_MinMoveDistance: 0.001
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &5785786563768115311
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2402576023227473394}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 84adbddd159cf2b478bf3820159554bd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SwingInteraction
+  playerMovement: {fileID: 3194860278309865627}
+  grabKey: 19
+  releaseKey: 1
+  swingAcceleration: 5
+  hangOffset: 1
 --- !u!114 &4239983137333211280
 MonoBehaviour:
   m_ObjectHideFlags: 0
