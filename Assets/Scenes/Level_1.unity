@@ -5355,7 +5355,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 523827657542190963, guid: b5bf9d9de25f24b40bb05a6b754e6881, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 2.55
+      value: 0.74
       objectReference: {fileID: 0}
     - target: {fileID: 523827657542190963, guid: b5bf9d9de25f24b40bb05a6b754e6881, type: 3}
       propertyPath: m_LocalPosition.z
@@ -5393,86 +5393,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: SwingRope
       objectReference: {fileID: 0}
-    - target: {fileID: 6809235375911911537, guid: b5bf9d9de25f24b40bb05a6b754e6881, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -3
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 1316196169477486399, guid: b5bf9d9de25f24b40bb05a6b754e6881, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1571476976}
-    - targetCorrespondingSourceObject: {fileID: 6866953719196347521, guid: b5bf9d9de25f24b40bb05a6b754e6881, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1571476977}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b5bf9d9de25f24b40bb05a6b754e6881, type: 3}
---- !u!1 &1571476971 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1316196169477486399, guid: b5bf9d9de25f24b40bb05a6b754e6881, type: 3}
-  m_PrefabInstance: {fileID: 1571476970}
-  m_PrefabAsset: {fileID: 0}
---- !u!120 &1571476972 stripped
-LineRenderer:
-  m_CorrespondingSourceObject: {fileID: 8992185245999429831, guid: b5bf9d9de25f24b40bb05a6b754e6881, type: 3}
-  m_PrefabInstance: {fileID: 1571476970}
-  m_PrefabAsset: {fileID: 0}
---- !u!4 &1571476973 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 6809235375911911537, guid: b5bf9d9de25f24b40bb05a6b754e6881, type: 3}
-  m_PrefabInstance: {fileID: 1571476970}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &1571476974 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6866953719196347521, guid: b5bf9d9de25f24b40bb05a6b754e6881, type: 3}
-  m_PrefabInstance: {fileID: 1571476970}
-  m_PrefabAsset: {fileID: 0}
---- !u!4 &1571476975 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 2137622773142874127, guid: b5bf9d9de25f24b40bb05a6b754e6881, type: 3}
-  m_PrefabInstance: {fileID: 1571476970}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1571476976
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1571476971}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d77c9981221768c46898b0d52c32b5df, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SwingRope
-  anchorPoint: {fileID: 1571476975}
-  grabPoint: {fileID: 1571476973}
-  ropeVisual: {fileID: 1571476972}
-  ropeLength: 4
-  gravity: 20
-  damping: 0.995
-  startAngle: 0.5
---- !u!135 &1571476977
-SphereCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1571476974}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Radius: 2
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &1572456582
 GameObject:
   m_ObjectHideFlags: 0
