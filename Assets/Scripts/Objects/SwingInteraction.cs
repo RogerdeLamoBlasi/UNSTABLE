@@ -5,9 +5,6 @@ using UnityEngine.InputSystem;
 public class SwingInteraction : MonoBehaviour
 {
     public PlayerMovement playerMovement;
-
-    [Header("Controls")]
-    public Key grabKey = Key.E;
     public Key releaseKey = Key.Space;
 
     [Header("Swing")]
@@ -18,6 +15,8 @@ public class SwingInteraction : MonoBehaviour
     private SwingRope nearbyRope;
     private SwingRope currentRope;
     private bool isSwinging;
+    private bool insideRopeTrigger;
+    private bool canGrab = true;
 
     void Start()
     {
@@ -34,14 +33,14 @@ public class SwingInteraction : MonoBehaviour
 
         if (!isSwinging)
         {
-            if (nearbyRope != null &&
-                Keyboard.current[grabKey].wasPressedThisFrame)
+            if (nearbyRope != null && canGrab)
             {
                 StartSwing(nearbyRope);
             }
 
             return;
         }
+
         if (Keyboard.current[releaseKey].wasPressedThisFrame)
         {
             StopSwing();
@@ -69,7 +68,10 @@ public class SwingInteraction : MonoBehaviour
         SwingRope rope = other.GetComponentInParent<SwingRope>();
 
         if (rope != null)
+        {
             nearbyRope = rope;
+            insideRopeTrigger = true;
+        }
     }
 
     void OnTriggerExit(Collider other)
@@ -77,7 +79,11 @@ public class SwingInteraction : MonoBehaviour
         SwingRope rope = other.GetComponentInParent<SwingRope>();
 
         if (rope != null && nearbyRope == rope)
+        {
             nearbyRope = null;
+            insideRopeTrigger = false;
+            canGrab = true;
+        }
     }
 
     void StartSwing(SwingRope rope)
@@ -94,6 +100,8 @@ public class SwingInteraction : MonoBehaviour
 
         isSwinging = false;
         currentRope = null;
+
+        canGrab = !insideRopeTrigger;
 
         playerMovement.SetExternalControl(false);
         playerMovement.SetVelocity(releaseVelocity);

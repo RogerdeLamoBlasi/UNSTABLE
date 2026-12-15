@@ -10,7 +10,7 @@ public class CollectibleObject : MonoBehaviour
 
         if (player != null)
         {
-            ObjectSelection inventory = FindFirstObjectByType<ObjectSelection>();
+            ObjectSelection inventory = FindAnyObjectByType<ObjectSelection>();
 
             if (inventory != null)
             {

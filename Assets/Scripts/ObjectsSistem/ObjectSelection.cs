@@ -5,11 +5,9 @@ using TMPro;
 public class ObjectSelection : MonoBehaviour
 {
     public ObjectPlacement objectPlacement;
-    public LevelInventory levelInventory;
     public GameObject objectCardPrefab;
     public Transform objectsContainer;
     public Button deleteButton;
-    public GameModeManager gameModeManager;
 
     private GameObject selectedCard;
     private Color normalDeleteColor = new Color(0.65f, 0.12f, 0.15f);
@@ -22,21 +20,6 @@ public class ObjectSelection : MonoBehaviour
 
         UpdateDeleteButton();
     }
-
-    void GenerateCards()
-    {
-        foreach (InventoryEntry entry in levelInventory.objects)
-        {
-            if (entry.objectData == null)
-                continue;
-
-            for (int i = 0; i < entry.quantity; i++)
-            {
-                CreateCard(entry.objectData);
-            }
-        }
-    }
-
     void CreateCard(PlaceableObject objectData)
     {
         GameObject card = Instantiate(
@@ -95,27 +78,6 @@ public class ObjectSelection : MonoBehaviour
                 ? activeDeleteColor
                 : normalDeleteColor;
         }
-    }
-
-    public void Play()
-    {
-        objectPlacement.CancelPlacement();
-        objectPlacement.SetDeleteMode(false);
-        UpdateDeleteButton();
-        selectedCard = null;
-        gameModeManager.SetEditorMode(false);
-    }
-
-    public void ResetInventory()
-    {
-        objectPlacement.CancelPlacement();
-        selectedCard = null;
-
-        foreach (Transform child in objectsContainer)
-        {
-            Destroy(child.gameObject);
-        }
-        GenerateCards();
     }
 
     void ConsumeSelectedCard()
