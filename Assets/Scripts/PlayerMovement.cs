@@ -22,7 +22,8 @@ public class PlayerMovement : MonoBehaviour
     private float jumpBufferTime = 0.15f;
     private float jumpBufferCounter;
     private bool externalControl;
-   
+    private Vector3 swingMomentum;
+
 
     void Start()
     {
@@ -69,7 +70,9 @@ public class PlayerMovement : MonoBehaviour
     }
     public void SetVelocity(Vector3 newVelocity)
     {
-        velocity = newVelocity;
+        velocity.y = newVelocity.y;
+        swingMomentum = new Vector3(newVelocity.x, 0, newVelocity.z);
+        movementInput = Vector2.zero;
     }
 
     // Reiniciar el movimiento del jugador
@@ -124,6 +127,14 @@ public class PlayerMovement : MonoBehaviour
         movement = Vector3.ClampMagnitude(movement, 1);
 
         Vector3 displacement = movement * currentSpeed * Time.deltaTime;
+
+        displacement += swingMomentum * Time.deltaTime;
+
+        swingMomentum = Vector3.Lerp(
+            swingMomentum,
+            Vector3.zero,
+            2f * Time.deltaTime
+        );
 
         displacement.x += windSpeed * Time.deltaTime;
 
