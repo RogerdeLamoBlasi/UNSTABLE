@@ -11,9 +11,9 @@ public class PlayerMovement : MonoBehaviour
     public float minZ = -2.7f;
     public float maxZ = 2.7f;
     public float HorizontalInput => movementInput.x;
-    public Animator animator;
     public float rotationSpeed = 12f;
 
+    private Animator animator;
     private CharacterController controller;
     private Vector2 movementInput;
     private Vector3 velocity;

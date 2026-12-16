@@ -7,10 +7,12 @@ public class ObjectPlacement : MonoBehaviour
 {
     public Camera mainCamera;
     public LayerMask placementMask;
+    public CharacterController playerController;
     public PlaceableObject selectedObject;
     public event Action ObjectPlaced;
     public event Action<PlaceableObject> ObjectDeleted;
     public float previewDistance = 10f;
+    public Transform player;
 
     private GameObject previewObject;
     private GameObject movingObject;
@@ -132,6 +134,10 @@ public class ObjectPlacement : MonoBehaviour
                 if (other == null || other.transform.IsChildOf(previewObject.transform))
                     continue;
 
+                if (player != null &&
+                    (other.transform == player || other.transform.IsChildOf(player)))
+                    continue;
+
                 if (Physics.ComputePenetration(
                     previewCollider,
                     previewCollider.transform.position,
@@ -241,6 +247,7 @@ public class ObjectPlacement : MonoBehaviour
         placementPoint = previewObject.transform.Find("PlacementPoint");
         previewColliders = previewObject.GetComponentsInChildren<Collider>();
         previewRenderers = previewObject.GetComponentsInChildren<Renderer>();
+        IgnorePlayerCollisions();
 
         SetLayerRecursively(previewObject, 2);
 
@@ -248,11 +255,56 @@ public class ObjectPlacement : MonoBehaviour
         SetPreviewAppearance(false);
     }
 
+    void IgnorePlayerCollision()
+    {
+        if (playerController == null)
+            return;
+
+        foreach (Collider previewCollider in previewColliders)
+        {
+            if (previewCollider != null)
+            {
+                Physics.IgnoreCollision(
+                    previewCollider,
+                    playerController,
+                    true
+                );
+            }
+        }
+    }
+
     void SetLayerRecursively(GameObject obj, int layer)
     {
         obj.layer = layer;
         foreach (Transform child in obj.transform)
             SetLayerRecursively(child.gameObject, layer);
+    }
+
+    void IgnorePlayerCollisions()
+    {
+        if (player == null || previewColliders == null)
+            return;
+
+        Collider[] playerColliders =
+            player.GetComponentsInChildren<Collider>(true);
+
+        foreach (Collider previewCollider in previewColliders)
+        {
+            if (previewCollider == null)
+                continue;
+
+            foreach (Collider playerCollider in playerColliders)
+            {
+                if (playerCollider == null)
+                    continue;
+
+                Physics.IgnoreCollision(
+                    previewCollider,
+                    playerCollider,
+                    true
+                );
+            }
+        }
     }
 
     void ClearPreview()
@@ -290,6 +342,7 @@ public class ObjectPlacement : MonoBehaviour
         placementPoint = previewObject.transform.Find("PlacementPoint");
         previewColliders = previewObject.GetComponentsInChildren<Collider>();
         previewRenderers = previewObject.GetComponentsInChildren<Renderer>();
+        IgnorePlayerCollision();
 
         SetLayerRecursively(previewObject, 2);
         lastValidState = true;
