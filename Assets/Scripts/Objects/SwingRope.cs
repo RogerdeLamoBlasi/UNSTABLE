@@ -5,55 +5,32 @@ public class SwingRope : MonoBehaviour
     public Transform anchorPoint;
     public Transform grabPoint;
     public LineRenderer ropeVisual;
-    public Transform ropeModel;
-    
 
     [Header("Physics")]
     public float ropeLength = 4f;
     public float gravity = 20f;
-    public float damping = 0.995f;
+    public float damping = 0.999f;
     public float startAngle = 0.5f;
     public float maxSwingAngle = 85f;
+
+    [Header("Swing Control")]
+    public float swingAcceleration = 18f;
+    public float maxAngularVelocity = 5f;
+    public float edgeResistance = 2f;
 
     private float angle;
     private float angularVelocity;
     private Vector3 previousGrabPosition;
-    private Transform[] ropeJoints;
-    private Vector3[] jointStartPositions;
-    private Quaternion[] jointStartRotations;
 
     public Vector3 GrabPosition { get; private set; }
     public Vector3 GrabVelocity { get; private set; }
 
     void Start()
     {
-        Transform[] allObjects = ropeModel.GetComponentsInChildren<Transform>();
-
-        System.Collections.Generic.List<Transform> joints =
-            new System.Collections.Generic.List<Transform>();
-
-        foreach (Transform obj in allObjects)
-        {
-            Debug.Log("Objeto encontrado: " + obj.name);
-
-            if (obj.name.ToLower().Contains("joint"))
-            {
-                joints.Add(obj);
-            }
-        }
-
-        ropeJoints = joints.ToArray();
-        Debug.Log("Joints encontrados: " + ropeJoints.Length);
-        jointStartPositions = new Vector3[ropeJoints.Length];
-        jointStartRotations = new Quaternion[ropeJoints.Length];
-
-        for (int i = 0; i < ropeJoints.Length; i++)
-        {
-            jointStartPositions[i] = ropeJoints[i].localPosition;
-            jointStartRotations[i] = ropeJoints[i].localRotation;
-        }
-
         angle = startAngle;
+
+        ropeVisual.positionCount = 2;
+
         UpdateRope();
         previousGrabPosition = GrabPosition;
     }
@@ -65,16 +42,37 @@ public class SwingRope : MonoBehaviour
         if (dt <= 0f)
             return;
 
+        // Gravedad natural del péndulo.
         float angularAcceleration =
             -(gravity / ropeLength) * Mathf.Sin(angle);
 
         angularVelocity += angularAcceleration * dt;
+
+        // Rozamiento muy ligero.
         angularVelocity *= Mathf.Pow(damping, dt * 60f);
+
+        // Limitar suavemente la velocidad cerca de los extremos.
+        float maxAngle = maxSwingAngle * Mathf.Deg2Rad;
+        float angleRatio = Mathf.Abs(angle) / maxAngle;
+
+        if (angleRatio > 0.85f)
+        {
+            float edgeFactor = Mathf.InverseLerp(
+                1f,
+                0.85f,
+                angleRatio
+            );
+
+            angularVelocity *= Mathf.Lerp(
+                1f - edgeResistance * 0.01f,
+                1f,
+                edgeFactor
+            );
+        }
+
         angle += angularVelocity * dt;
 
-        // Limitar el ángulo de balanceo
-        float maxAngle = maxSwingAngle * Mathf.Deg2Rad;
-
+        // Límite de seguridad.
         if (angle > maxAngle)
         {
             angle = maxAngle;
@@ -112,33 +110,34 @@ public class SwingRope : MonoBehaviour
             1,
             ropeVisual.transform.InverseTransformPoint(GrabPosition)
         );
-        UpdateRopeJoints();
-    }
-
-    // Actualizar la rotación de las partes de la cuerda para que coincidan con el ángulo actual
-    void UpdateRopeJoints()
-    {
-        if (ropeJoints.Length < 2)
-            return;
-
-        for (int i = 0; i < ropeJoints.Length; i++)
-        {
-            float t = (float)i / (ropeJoints.Length - 1);
-            float jointAngle = -angle * t;
-
-            Quaternion rotation = Quaternion.Euler(
-                0f,
-                0f,
-                jointAngle * Mathf.Rad2Deg
-            );
-
-            ropeJoints[i].localRotation =
-                jointStartRotations[i] * rotation;
-        }
     }
 
     public void AddSwingForce(float direction, float acceleration)
     {
-        angularVelocity += direction * acceleration * Time.deltaTime;
+        if (Mathf.Abs(direction) < 0.01f)
+            return;
+
+        float maxAngle = maxSwingAngle * Mathf.Deg2Rad;
+
+        // Reducir el control solo muy cerca de los extremos.
+        float edgeFactor = Mathf.InverseLerp(
+            maxAngle,
+            maxAngle * 0.75f,
+            Mathf.Abs(angle)
+        );
+
+        edgeFactor = Mathf.Clamp01(edgeFactor);
+
+        // Aplicar impulso.
+        float force = acceleration * edgeFactor;
+
+        angularVelocity += direction * force * Time.deltaTime;
+
+        // Evitar velocidades descontroladas.
+        angularVelocity = Mathf.Clamp(
+            angularVelocity,
+            -maxAngularVelocity,
+            maxAngularVelocity
+        );
     }
 }

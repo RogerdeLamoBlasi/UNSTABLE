@@ -94,6 +94,16 @@ public class ObjectPlacement : MonoBehaviour
 
     bool IsValidSurface(RaycastHit hit)
     {
+        // La cuerda solo puede colocarse bajo superficies.
+        if (selectedObject != null &&
+            selectedObject.objectName == "Rope")
+        {
+            if (Vector3.Dot(hit.normal, Vector3.up) > -0.5f)
+                return false;
+
+            return true;
+        }
+
         if (Vector3.Dot(hit.normal, Vector3.up) < 0.5f)
             return false;
 

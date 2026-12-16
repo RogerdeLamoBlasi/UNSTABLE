@@ -97,6 +97,7 @@ public class SwingInteraction : MonoBehaviour
     void StopSwing()
     {
         Vector3 releaseVelocity = currentRope.GrabVelocity;
+        releaseVelocity.y += 2f;
 
         isSwinging = false;
         currentRope = null;
