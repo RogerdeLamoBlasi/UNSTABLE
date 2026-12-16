@@ -11,6 +11,8 @@ public class PlayerMovement : MonoBehaviour
     public float minZ = -2.7f;
     public float maxZ = 2.7f;
     public float HorizontalInput => movementInput.x;
+    public Animator animator;
+    public float rotationSpeed = 12f;
 
     private CharacterController controller;
     private Vector2 movementInput;
@@ -28,6 +30,8 @@ public class PlayerMovement : MonoBehaviour
     void Start()
     {
         controller = GetComponent<CharacterController>();
+        if (animator == null)
+            animator = GetComponentInChildren<Animator>();
     }
 
     // Detectar el movimiento del jugador desde el Input System
@@ -94,6 +98,12 @@ public class PlayerMovement : MonoBehaviour
         // Comprobar si el jugador está en el suelo para permitir saltar y coyote time
         bool grounded = controller.isGrounded;
 
+        if (animator != null)
+        {
+            animator.SetFloat("Speed", movementInput.magnitude);
+            animator.SetBool("Falling", !grounded && velocity.y < 0);
+        }
+
         if (grounded)
         {
             coyoteCounter = coyoteTime;
@@ -123,9 +133,21 @@ public class PlayerMovement : MonoBehaviour
             movementInput.y
         );
 
-        // Limitar la magnitud del movimiento a 1 para evitar que el jugador se mueva más rápido en diagonal
         movement = Vector3.ClampMagnitude(movement, 1);
 
+        // Girar el modelo hacia la dirección del movimiento
+        if (movement.sqrMagnitude > 0.01f && animator != null)
+        {
+            Quaternion targetRotation = Quaternion.LookRotation(movement);
+
+            animator.transform.rotation = Quaternion.Slerp(
+                animator.transform.rotation,
+                targetRotation,
+                rotationSpeed * Time.deltaTime
+            );
+        }
+
+        // Limitar la magnitud del movimiento a 1 para evitar que el jugador se mueva más rápido en diagonal
         Vector3 displacement = movement * currentSpeed * Time.deltaTime;
 
         displacement += swingMomentum * Time.deltaTime;
@@ -158,6 +180,8 @@ public class PlayerMovement : MonoBehaviour
             velocity.y = jumpForce;
             jumpBufferCounter = 0;
             coyoteCounter = 0;
+            if (animator != null)
+                animator.SetTrigger("Jump");
         }
 
         // Resetear el estado del salto para que no se mantenga presionado
