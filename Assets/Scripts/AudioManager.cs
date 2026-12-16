@@ -8,6 +8,8 @@ public class AudioManager : MonoBehaviour
     public AudioSource musicSource;
     public string menuSceneName = "MainMenu";
 
+    [Range(0f, 1f)] public float musicBaseVolume = 0.6f;
+
     [Header("Music")]
     public AudioClip menuMusic;
     public AudioClip levelMusic;
@@ -51,7 +53,7 @@ public class AudioManager : MonoBehaviour
 
         MusicVolume = PlayerPrefs.GetFloat("MusicVolume", 1f);
         SFXVolume = PlayerPrefs.GetFloat("SFXVolume", 1f);
-        musicSource.volume = MusicVolume;
+        musicSource.volume = MusicVolume * musicBaseVolume;
 
         SceneManager.sceneLoaded += OnSceneLoaded;
         UpdateMusic(SceneManager.GetActiveScene().name);
@@ -95,7 +97,7 @@ public class AudioManager : MonoBehaviour
     public void SetMusicVolume(float value)
     {
         MusicVolume = value;
-        musicSource.volume = value;
+        musicSource.volume = value * musicBaseVolume;
         PlayerPrefs.SetFloat("MusicVolume", value);
     }
 

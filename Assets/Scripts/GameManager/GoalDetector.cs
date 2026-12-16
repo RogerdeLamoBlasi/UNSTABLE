@@ -1,9 +1,10 @@
+
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class GoalDetector : MonoBehaviour
 {
-    public string mainMenuScene = "MainMenu";
+    public string nextScene = "MainMenu";
 
     private bool finished;
 
@@ -16,7 +17,7 @@ public class GoalDetector : MonoBehaviour
         {
             finished = true;
             Time.timeScale = 1f;
-            SceneManager.LoadScene(mainMenuScene);
+            SceneManager.LoadScene(nextScene);
         }
     }
 }

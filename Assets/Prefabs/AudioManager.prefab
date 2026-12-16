@@ -47,8 +47,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AudioManager
   musicSource: {fileID: 3126670036011283121}
   menuSceneName: MainMenu
+  musicBaseVolume: 0.4
   menuMusic: {fileID: 8300000, guid: 0bf9dc2fa84f4404d97575db3735e95e, type: 3}
-  levelMusic: {fileID: 8300000, guid: e78672df55337ca4393f8481f44d6840, type: 3}
+  levelMusic: {fileID: 0}
   footstepSound: {fileID: 8300000, guid: f6aced483a530f34fa69b153916176a3, type: 3}
   jumpSound: {fileID: 8300000, guid: 998939d59a895f642a9709a4c8d8f3b4, type: 3}
   landSound: {fileID: 8300000, guid: 4c715b919ca4c9f4988e9d0299e80517, type: 3}
