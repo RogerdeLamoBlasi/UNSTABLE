@@ -12,8 +12,8 @@ public class PlayerMovement : MonoBehaviour
     public float maxZ = 2.7f;
     public float HorizontalInput => movementInput.x;
     public float rotationSpeed = 12f;
+    public Animator animator;
 
-    private Animator animator;
     private CharacterController controller;
     private Vector2 movementInput;
     private Vector3 velocity;
@@ -25,46 +25,68 @@ public class PlayerMovement : MonoBehaviour
     private float jumpBufferCounter;
     private bool externalControl;
     private Vector3 swingMomentum;
-
+    private float slimeSpeedMultiplier = 1f;
+    private bool insideSlime;
+    private Vector3 slimeGravityDirection = Vector3.down;
+    private Vector3 slimeMovementUp = Vector3.up;
 
     void Start()
     {
         controller = GetComponent<CharacterController>();
+
         if (animator == null)
             animator = GetComponentInChildren<Animator>();
     }
 
-    // Detectar el movimiento del jugador desde el Input System
     public void OnMove(InputValue value)
     {
         movementInput = value.Get<Vector2>();
     }
 
-    // Detectar si el jugador ha presionado el botón de salto
     public void OnJump(InputValue value)
     {
         if (value.isPressed && !externalControl)
-        {
             jumpPressed = true;
-        }
     }
 
-    // Impulso vertical al jugador al rebotar en la seta
     public void Bounce(float force)
     {
         velocity.y = force;
     }
 
-    // Establecer la velocidad del viento desde el AirBlower
     public void SetWind(float speed)
     {
         windSpeed = speed;
     }
 
-    // Permitir o deshabilitar el control del jugador desde el Input System
+    public void SetSlimeSlow(bool value)
+    {
+        slimeSpeedMultiplier = value ? 0.4f : 1f;
+    }
+
+    // Activar el movimiento especial dentro del slime.
+    public void SetSlimeMovement(bool value, Vector3 surfaceNormal)
+    {
+        insideSlime = value;
+
+        if (value)
+        {
+            slimeGravityDirection = -surfaceNormal.normalized;
+            slimeMovementUp = surfaceNormal.normalized;
+            velocity = Vector3.zero;
+        }
+        else
+        {
+            slimeGravityDirection = Vector3.down;
+            slimeMovementUp = Vector3.up;
+            velocity = Vector3.zero;
+        }
+    }
+
     public void SetExternalControl(bool value)
     {
         externalControl = value;
+
         if (value)
         {
             jumpPressed = false;
@@ -72,6 +94,7 @@ public class PlayerMovement : MonoBehaviour
             velocity = Vector3.zero;
         }
     }
+
     public void SetVelocity(Vector3 newVelocity)
     {
         velocity.y = newVelocity.y;
@@ -79,7 +102,6 @@ public class PlayerMovement : MonoBehaviour
         movementInput = Vector2.zero;
     }
 
-    // Reiniciar el movimiento del jugador
     public void ResetMovement()
     {
         movementInput = Vector2.zero;
@@ -91,11 +113,9 @@ public class PlayerMovement : MonoBehaviour
 
     void Update()
     {
-        // Si el jugador está bajo control externo, no procesar el movimiento
         if (externalControl)
             return;
 
-        // Comprobar si el jugador está en el suelo para permitir saltar y coyote time
         bool grounded = controller.isGrounded;
 
         if (animator != null)
@@ -105,27 +125,20 @@ public class PlayerMovement : MonoBehaviour
         }
 
         if (grounded)
-        {
             coyoteCounter = coyoteTime;
-        }
         else
-        {
             coyoteCounter -= Time.deltaTime;
-        }
 
         if (jumpPressed)
-        {
             jumpBufferCounter = jumpBufferTime;
-        }
         else
-        {
             jumpBufferCounter -= Time.deltaTime;
-        }
 
-        // Calcular la velocidad actual del jugador dependiendo si está en el aire o en el suelo
         float currentSpeed = grounded
             ? speed
             : speed * airSpeedMultiplier;
+
+        currentSpeed *= slimeSpeedMultiplier;
 
         Vector3 movement = new Vector3(
             movementInput.x,
@@ -135,7 +148,6 @@ public class PlayerMovement : MonoBehaviour
 
         movement = Vector3.ClampMagnitude(movement, 1);
 
-        // Girar el modelo hacia la dirección del movimiento
         if (movement.sqrMagnitude > 0.01f && animator != null)
         {
             Quaternion targetRotation = Quaternion.LookRotation(movement);
@@ -147,20 +159,60 @@ public class PlayerMovement : MonoBehaviour
             );
         }
 
-        // Limitar la magnitud del movimiento a 1 para evitar que el jugador se mueva más rápido en diagonal
-        Vector3 displacement = movement * currentSpeed * Time.deltaTime;
+        Vector3 displacement;
 
-        displacement += swingMomentum * Time.deltaTime;
+        if (insideSlime)
+        {
+            // Movimiento vertical siguiendo la orientación del slime.
+            Vector3 verticalMovement = slimeMovementUp * movementInput.y;
 
-        swingMomentum = Vector3.Lerp(
-            swingMomentum,
-            Vector3.zero,
-            2f * Time.deltaTime
-        );
+            Vector3 horizontalMovement = Vector3.right * movementInput.x;
 
-        displacement.x += windSpeed * Time.deltaTime;
+            movement = horizontalMovement + verticalMovement;
+            movement = Vector3.ClampMagnitude(movement, 1);
 
-        // Limitar el movimiento del jugador en el eje Z para que no salga del área de juego
+            displacement = movement * currentSpeed * Time.deltaTime;
+
+            velocity += slimeGravityDirection * fallGravity * Time.deltaTime;
+            displacement += velocity * Time.deltaTime;
+        }
+        else
+        {
+            displacement = movement * currentSpeed * Time.deltaTime;
+
+            displacement += swingMomentum * Time.deltaTime;
+
+            swingMomentum = Vector3.Lerp(
+                swingMomentum,
+                Vector3.zero,
+                2f * Time.deltaTime
+            );
+
+            displacement.x += windSpeed * Time.deltaTime;
+
+            if (grounded && velocity.y < 0)
+                velocity.y = -2;
+
+            if (jumpBufferCounter > 0 && coyoteCounter > 0)
+            {
+                velocity.y = jumpForce;
+                jumpBufferCounter = 0;
+                coyoteCounter = 0;
+
+                if (animator != null)
+                    animator.SetTrigger("Jump");
+            }
+
+            if (velocity.y < 0)
+                velocity.y += fallGravity * Time.deltaTime;
+            else
+                velocity.y += jumpGravity * Time.deltaTime;
+
+            displacement.y = velocity.y * Time.deltaTime;
+        }
+
+        jumpPressed = false;
+
         float targetZ = Mathf.Clamp(
             transform.position.z + displacement.z,
             minZ,
@@ -168,35 +220,6 @@ public class PlayerMovement : MonoBehaviour
         );
 
         displacement.z = targetZ - transform.position.z;
-
-        // Aplicar la gravedad y el salto al jugador
-        if (grounded && velocity.y < 0)
-        {
-            velocity.y = -2;
-        }
-
-        if (jumpBufferCounter > 0 && coyoteCounter > 0)
-        {
-            velocity.y = jumpForce;
-            jumpBufferCounter = 0;
-            coyoteCounter = 0;
-            if (animator != null)
-                animator.SetTrigger("Jump");
-        }
-
-        // Resetear el estado del salto para que no se mantenga presionado
-        jumpPressed = false;
-
-        if (velocity.y < 0)
-        {
-            velocity.y += fallGravity * Time.deltaTime;
-        }
-        else
-        {
-            velocity.y += jumpGravity * Time.deltaTime;
-        }
-
-        displacement.y = velocity.y * Time.deltaTime;
 
         controller.Move(displacement);
     }

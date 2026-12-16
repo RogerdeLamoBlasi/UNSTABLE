@@ -74,6 +74,16 @@ public class ObjectPlacement : MonoBehaviour
             ? hit.point
             : ray.GetPoint(previewDistance);
 
+        if (hasHit && selectedObject != null &&
+            selectedObject.canPlaceOnAnySurface)
+        {
+            previewObject.transform.rotation =
+                Quaternion.FromToRotation(
+                    Vector3.up,
+                    hit.normal
+                );
+        }
+
         Vector3 pointOffset = placementPoint != null
             ? previewObject.transform.TransformVector(placementPoint.localPosition)
             : Vector3.zero;
@@ -82,7 +92,7 @@ public class ObjectPlacement : MonoBehaviour
 
         bool validPosition = hasHit &&
             IsValidSurface(hit) &&
-            !HasOverlappingObjects();
+            !HasOverlappingObjects(hit);
 
         SetPreviewAppearance(validPosition);
 
@@ -104,8 +114,12 @@ public class ObjectPlacement : MonoBehaviour
             return true;
         }
 
-        if (Vector3.Dot(hit.normal, Vector3.up) < 0.5f)
-            return false;
+        if (selectedObject == null ||
+            !selectedObject.canPlaceOnAnySurface)
+        {
+            if (Vector3.Dot(hit.normal, Vector3.up) < 0.5f)
+                return false;
+        }
 
         Transform current = hit.collider.transform;
 
@@ -123,11 +137,14 @@ public class ObjectPlacement : MonoBehaviour
         return info != null && info.canSupportObjects;
     }
 
-    bool HasOverlappingObjects()
+
+
+    bool HasOverlappingObjects(RaycastHit hit)
     {
         foreach (Collider previewCollider in previewColliders)
         {
-            if (previewCollider == null || !previewCollider.enabled ||
+            if (previewCollider == null ||
+                !previewCollider.enabled ||
                 previewCollider.isTrigger)
                 continue;
 
@@ -141,11 +158,14 @@ public class ObjectPlacement : MonoBehaviour
 
             foreach (Collider other in nearby)
             {
-                if (other == null || other.transform.IsChildOf(previewObject.transform))
+                if (other == null ||
+                    other == hit.collider ||
+                    other.transform.IsChildOf(previewObject.transform))
                     continue;
 
                 if (player != null &&
-                    (other.transform == player || other.transform.IsChildOf(player)))
+                    (other.transform == player ||
+                     other.transform.IsChildOf(player)))
                     continue;
 
                 if (Physics.ComputePenetration(
@@ -242,6 +262,12 @@ public class ObjectPlacement : MonoBehaviour
     {
         if (obj == null)
             return;
+
+        PlacedObjectInfo info =
+            obj.GetComponent<PlacedObjectInfo>();
+
+        if (info != null)
+            selectedObject = info.objectData;
 
         movingObject = obj;
         movingObject.SetActive(false);

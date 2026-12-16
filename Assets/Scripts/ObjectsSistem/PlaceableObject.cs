@@ -8,4 +8,5 @@ public class PlaceableObject : ScriptableObject
     public Sprite icon;
     [Header("Placement")]
     public bool canSupportObjects = true;
+    public bool canPlaceOnAnySurface = false;
 }

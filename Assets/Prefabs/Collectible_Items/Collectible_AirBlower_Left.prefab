@@ -145,6 +145,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CollectibleRotation
   rotationSpeed: 90
+  rotationAxis: 2
 --- !u!135 &5190719108722863403
 SphereCollider:
   m_ObjectHideFlags: 0
