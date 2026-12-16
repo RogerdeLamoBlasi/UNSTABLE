@@ -1,61 +1,55 @@
 using UnityEngine;
+using UnityEngine.Rendering;
 
 public class SlimeTransparency : MonoBehaviour
 {
-    [Range(0.05f, 1f)]
-    public float opacity = 0.45f;
+    [Range(0f, 1f)] public float opacity = 0.5f;
 
-    void Start()
+    Material[] mats;
+    Color[] colors;
+
+    void Awake()
     {
-        Renderer[] renderers = GetComponentsInChildren<Renderer>();
-
-        foreach (Renderer renderer in renderers)
+        foreach (Renderer r in GetComponentsInChildren<Renderer>())
         {
-            Material[] materials = renderer.materials;
+            if (r.name != "glow_jelly") continue;
 
-            foreach (Material mat in materials)
+            mats = r.materials;
+            colors = new Color[mats.Length];
+
+            for (int i = 0; i < mats.Length; i++)
             {
-                // URP Lit
-                if (mat.HasProperty("_Surface"))
-                {
-                    mat.SetFloat("_Surface", 1);
-                    mat.SetFloat("_Blend", 0);
-                    mat.SetFloat("_ZWrite", 0);
+                colors[i] = mats[i].HasProperty("_BaseColor")
+                    ? mats[i].GetColor("_BaseColor")
+                    : mats[i].GetColor("baseColorFactor");
 
-                    mat.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
-                    mat.DisableKeyword("_ALPHAPREMULTIPLY_ON");
-
-                    mat.renderQueue = 3000;
-                }
-
-                // Standard Shader
-                if (mat.HasProperty("_Mode"))
-                {
-                    mat.SetFloat("_Mode", 3);
-                    mat.SetInt("_SrcBlend", (int)UnityEngine.Rendering.BlendMode.SrcAlpha);
-                    mat.SetInt("_DstBlend", (int)UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha);
-                    mat.SetInt("_ZWrite", 0);
-
-                    mat.DisableKeyword("_ALPHATEST_ON");
-                    mat.EnableKeyword("_ALPHABLEND_ON");
-                    mat.DisableKeyword("_ALPHAPREMULTIPLY_ON");
-
-                    mat.renderQueue = 3000;
-                }
-
-                if (mat.HasProperty("_BaseColor"))
-                {
-                    Color color = mat.GetColor("_BaseColor");
-                    color.a = opacity;
-                    mat.SetColor("_BaseColor", color);
-                }
-                else if (mat.HasProperty("_Color"))
-                {
-                    Color color = mat.GetColor("_Color");
-                    color.a = opacity;
-                    mat.SetColor("_Color", color);
-                }
+                mats[i].shader = Shader.Find("Universal Render Pipeline/Lit");
+                mats[i].SetFloat("_Surface", 1);
+                mats[i].SetFloat("_SrcBlend", (float)BlendMode.SrcAlpha);
+                mats[i].SetFloat("_DstBlend", (float)BlendMode.OneMinusSrcAlpha);
+                mats[i].SetFloat("_ZWrite", 0);
+                mats[i].EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
+                mats[i].renderQueue = (int)RenderQueue.Transparent;
             }
+        }
+        SetOpacity(opacity);
+    }
+
+    void OnValidate()
+    {
+        if (Application.isPlaying) SetOpacity(opacity);
+    }
+
+    public void SetOpacity(float value)
+    {
+        opacity = value;
+        if (mats == null) return;
+
+        for (int i = 0; i < mats.Length; i++)
+        {
+            Color c = colors[i];
+            c.a = opacity;
+            mats[i].SetColor("_BaseColor", c);
         }
     }
 }

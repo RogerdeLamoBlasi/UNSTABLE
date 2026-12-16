@@ -33,8 +33,6 @@ public class PlayerSlimeCollision : MonoBehaviour
                 );
             }
         }
-
-        Debug.Log("Jugador: slime registrado.");
     }
 
     public void UnregisterSlime(SlimeSurface slime)

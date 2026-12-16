@@ -17,6 +17,11 @@ public class FallDetector : MonoBehaviour
         if (other.GetComponentInParent<PlayerMovement>() != null)
         {
             restarting = true;
+
+            AudioManager.Instance?.PlaySFX(
+                AudioManager.Instance.gameOverSound
+            );
+
             StartCoroutine(RestartWithFade());
         }
     }

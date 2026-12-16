@@ -7,13 +7,14 @@ public class SlimeSurface : MonoBehaviour
     public Collider[] solidColliders;
 
     private PlayerMovement currentPlayer;
+
     private HashSet<Collider> playerColliders =
         new HashSet<Collider>();
 
     void Start()
     {
         PlayerSlimeCollision player =
-            FindFirstObjectByType<PlayerSlimeCollision>();
+            FindAnyObjectByType<PlayerSlimeCollision>();
 
         if (player != null)
             player.RegisterSlime(this);
@@ -36,12 +37,10 @@ public class SlimeSurface : MonoBehaviour
         if (!playerColliders.Add(other))
             return;
 
+        // Activar el agarre al entrar el primer collider.
         if (playerColliders.Count == 1)
         {
-            currentPlayer.SetSlimeSlow(true);
-            //currentPlayer.SetSlimeMovement(true, transform.up);
-
-            Debug.Log("SLIME: Jugador dentro.");
+            currentPlayer.SetSlimeGrip(true);
         }
     }
 
@@ -50,6 +49,7 @@ public class SlimeSurface : MonoBehaviour
         if (!playerColliders.Remove(other))
             return;
 
+        // Desactivar el agarre cuando salga el último collider.
         if (playerColliders.Count == 0)
             ExitSlime();
     }
@@ -58,14 +58,11 @@ public class SlimeSurface : MonoBehaviour
     {
         if (currentPlayer != null)
         {
-            currentPlayer.SetSlimeSlow(false);
-            //currentPlayer.SetSlimeMovement(false, Vector3.up);
+            currentPlayer.SetSlimeGrip(false);
         }
 
         currentPlayer = null;
         playerColliders.Clear();
-
-        Debug.Log("SLIME: Jugador fuera.");
     }
 
     void OnDisable()
@@ -76,7 +73,7 @@ public class SlimeSurface : MonoBehaviour
     void OnDestroy()
     {
         PlayerSlimeCollision player =
-            FindFirstObjectByType<PlayerSlimeCollision>();
+            FindAnyObjectByType<PlayerSlimeCollision>();
 
         if (player != null)
             player.UnregisterSlime(this);

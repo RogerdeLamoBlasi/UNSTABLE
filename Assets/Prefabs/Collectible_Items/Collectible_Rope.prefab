@@ -84,6 +84,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: RopeCoil
       objectReference: {fileID: 0}
+    - target: {fileID: 3474793713938556569, guid: 059a67dc10c3e294fb2d123752ffbfb9, type: 3}
+      propertyPath: rotationAxis
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7407028087852909629, guid: 059a67dc10c3e294fb2d123752ffbfb9, type: 3}
       propertyPath: objectData
       value: 
