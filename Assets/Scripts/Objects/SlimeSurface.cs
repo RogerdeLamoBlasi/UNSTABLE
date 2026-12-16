@@ -1,84 +1,84 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class SlimeSurface : MonoBehaviour
 {
-    [Header("Colliders")]
-    public Collider solidCollider;
+    [Header("Colliders sólidos del slime")]
+    public Collider[] solidColliders;
 
     private PlayerMovement currentPlayer;
-    private CharacterController playerController;
+    private HashSet<Collider> playerColliders =
+        new HashSet<Collider>();
+
+    void Start()
+    {
+        PlayerSlimeCollision player =
+            FindFirstObjectByType<PlayerSlimeCollision>();
+
+        if (player != null)
+            player.RegisterSlime(this);
+    }
 
     void OnTriggerEnter(Collider other)
     {
         PlayerMovement player =
             other.GetComponentInParent<PlayerMovement>();
 
-        if (player == null || currentPlayer != null)
+        if (player == null)
             return;
 
-        CharacterController controller =
-            player.GetComponent<CharacterController>();
-
-        if (controller == null)
+        if (currentPlayer != null && currentPlayer != player)
             return;
 
         currentPlayer = player;
-        playerController = controller;
 
-        // Permitir que el jugador atraviese el slime.
-        if (solidCollider != null)
+        // Registrar cada collider una sola vez.
+        if (!playerColliders.Add(other))
+            return;
+
+        if (playerColliders.Count == 1)
         {
-            Physics.IgnoreCollision(
-                solidCollider,
-                playerController,
-                true
-            );
+            currentPlayer.SetSlimeSlow(true);
+            //currentPlayer.SetSlimeMovement(true, transform.up);
+
+            Debug.Log("SLIME: Jugador dentro.");
         }
-
-        // Activar el movimiento especial.
-        currentPlayer.SetSlimeSlow(true);
-        currentPlayer.SetSlimeMovement(true, transform.up);
-
-        Debug.Log("Jugador ha entrado en el slime");
     }
 
     void OnTriggerExit(Collider other)
     {
-        PlayerMovement player =
-            other.GetComponentInParent<PlayerMovement>();
-
-        if (player == null || player != currentPlayer)
+        if (!playerColliders.Remove(other))
             return;
 
-        ExitSlime();
+        if (playerColliders.Count == 0)
+            ExitSlime();
     }
 
     void ExitSlime()
     {
-        if (solidCollider != null && playerController != null)
-        {
-            Physics.IgnoreCollision(
-                solidCollider,
-                playerController,
-                false
-            );
-        }
-
         if (currentPlayer != null)
         {
             currentPlayer.SetSlimeSlow(false);
-            currentPlayer.SetSlimeMovement(false, Vector3.up);
+            //currentPlayer.SetSlimeMovement(false, Vector3.up);
         }
 
         currentPlayer = null;
-        playerController = null;
+        playerColliders.Clear();
 
-        Debug.Log("Jugador ha salido del slime");
+        Debug.Log("SLIME: Jugador fuera.");
     }
 
     void OnDisable()
     {
-        if (currentPlayer != null)
-            ExitSlime();
+        ExitSlime();
+    }
+
+    void OnDestroy()
+    {
+        PlayerSlimeCollision player =
+            FindFirstObjectByType<PlayerSlimeCollision>();
+
+        if (player != null)
+            player.UnregisterSlime(this);
     }
 }

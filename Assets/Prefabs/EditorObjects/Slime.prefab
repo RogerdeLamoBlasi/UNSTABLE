@@ -31,37 +31,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 2951440443135026862}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &2446520883983350975
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 6360022429197475860}
-  m_Layer: 0
-  m_Name: SlimeTrigger
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &6360022429197475860
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2446520883983350975}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 2951440443135026862}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7601015128565640442
 GameObject:
   m_ObjectHideFlags: 0
@@ -71,7 +40,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2951440443135026862}
-  - component: {fileID: 7764396320879272443}
   m_Layer: 0
   m_Name: Slime
   m_TagString: Untagged
@@ -96,22 +64,8 @@ Transform:
   - {fileID: 3030367124890752163}
   - {fileID: 4616998570558520141}
   - {fileID: 3846489622694650067}
-  - {fileID: 6360022429197475860}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &7764396320879272443
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7601015128565640442}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8fb8232ee848788489ec4a3a01755653, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SlimeSurface
-  solidCollider: {fileID: 7373259152740423635}
 --- !u!1 &7933131509492457891
 GameObject:
   m_ObjectHideFlags: 0
@@ -122,6 +76,8 @@ GameObject:
   m_Component:
   - component: {fileID: 1582332184355092443}
   - component: {fileID: 5304936888956382115}
+  - component: {fileID: 6122690679610811914}
+  - component: {fileID: 986136315669469463}
   m_Layer: 0
   m_Name: SlimeTrigger
   m_TagString: Untagged
@@ -165,6 +121,47 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 2.6, y: 2.6, z: 2.6}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &6122690679610811914
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7933131509492457891}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8fb8232ee848788489ec4a3a01755653, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SlimeSurface
+  solidColliders:
+  - {fileID: 7373259152740423635}
+--- !u!54 &986136315669469463
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7933131509492457891}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 0
+  m_IsKinematic: 1
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
 --- !u!1 &8166603356357156407
 GameObject:
   m_ObjectHideFlags: 0
@@ -191,7 +188,7 @@ Transform:
   m_GameObject: {fileID: 8166603356357156407}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 1.27, z: 0}
+  m_LocalPosition: {x: 0, y: 1.39, z: 0}
   m_LocalScale: {x: 2.6, y: 2.6, z: 2.6}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -287,8 +284,29 @@ PrefabInstance:
     m_RemovedGameObjects:
     - {fileID: -2696520052022305417, guid: 585ab3dd9ae2f414fb3c9acd42ec1acb, type: 3}
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: -8148156210950934553, guid: 585ab3dd9ae2f414fb3c9acd42ec1acb, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8539450158643347519}
   m_SourcePrefab: {fileID: -8037938140082288066, guid: 585ab3dd9ae2f414fb3c9acd42ec1acb, type: 3}
+--- !u!1 &3938814561979336855 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -8148156210950934553, guid: 585ab3dd9ae2f414fb3c9acd42ec1acb, type: 3}
+  m_PrefabInstance: {fileID: 4053967410284881776}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &8539450158643347519
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3938814561979336855}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3cba514c5d7d01f4180decf727655970, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SlimeTransparency
+  opacity: 0.45
 --- !u!4 &4616998570558520141 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -553860988396757955, guid: 585ab3dd9ae2f414fb3c9acd42ec1acb, type: 3}
