@@ -16,6 +16,7 @@ public class PlayerMovement : MonoBehaviour
     public Animator animator;
 
     private CharacterController controller;
+    private MovingPlatform currentMovingPlatform;
     private Vector2 movementInput;
     private Vector3 velocity;
     private bool jumpPressed;
@@ -370,6 +371,13 @@ public class PlayerMovement : MonoBehaviour
 
         jumpPressed = false;
 
+        // Movimiento de la plataforma móvil.
+        if (currentMovingPlatform != null)
+        {
+            displacement += currentMovingPlatform.MovementDelta;
+            currentMovingPlatform = null;
+        }
+
         // Limitar movimiento en profundidad.
         float targetZ = Mathf.Clamp(
             transform.position.z + displacement.z,
@@ -383,4 +391,17 @@ public class PlayerMovement : MonoBehaviour
 
         wasGrounded = grounded;
     }
+
+    void OnControllerColliderHit(ControllerColliderHit hit)
+    {
+        if (hit.normal.y < 0.5f)
+            return;
+
+        MovingPlatform platform =
+            hit.collider.GetComponentInParent<MovingPlatform>();
+
+        if (platform != null)
+            currentMovingPlatform = platform;
+    }
+
 }
