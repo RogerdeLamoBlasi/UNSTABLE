@@ -5251,17 +5251,16 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5198838784260532343}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: -1, z: 0, w: 0}
-  m_LocalPosition: {x: -1.7607607, y: 5.460001, z: -1.4264877}
+  m_LocalRotation: {x: 0.21154161, y: -0.977369, z: -0, w: 0}
+  m_LocalPosition: {x: -1.3819475, y: 4.8297997, z: -1.4264877}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: -3910990755373119420}
   - {fileID: 6862757549838205918}
   - {fileID: 1977358179676907929}
   - {fileID: 6487914655010615410}
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: -180, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: -180, z: -24.425}
 --- !u!1 &7571322639035191660
 GameObject:
   m_ObjectHideFlags: 0
@@ -5289,8 +5288,8 @@ Transform:
   m_GameObject: {fileID: 7571322639035191660}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.15, y: 0.5599999, z: -1.3294}
-  m_LocalScale: {x: 1, y: 1.5, z: 1.5}
+  m_LocalPosition: {x: -3.9, y: 0.56, z: -1.3294}
+  m_LocalScale: {x: 1.5, y: 3, z: 3}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 4102847029191511718}
@@ -5328,8 +5327,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fcfd9eace0306c941b8eee60005133fe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AirBlower
-  direction: 0
-  windSpeed: 4
+  direction: 1
+  windSpeed: 20
 --- !u!1 &8726435083954247165
 GameObject:
   m_ObjectHideFlags: 0
@@ -5363,6 +5362,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7906997710988987443}
+  - {fileID: -3910990755373119420}
   m_Father: {fileID: 4102847029191511718}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &4375518471604300297
@@ -5469,15 +5469,15 @@ Transform:
   m_GameObject: {fileID: 8771091787928289351}
   serializedVersion: 2
   m_LocalRotation: {x: 0.5, y: -0.5, z: 0.5, w: 0.5}
-  m_LocalPosition: {x: 1.34, y: 0.599, z: -1.329}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: -0.5195099, y: 0.026000023, z: 0.00026671094}
+  m_LocalScale: {x: 0.6666667, y: 1, z: 0.6666667}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5869100722078782055}
   - {fileID: 3038015194753584060}
   - {fileID: -2840829682662572458}
   - {fileID: -8225232686009748859}
-  m_Father: {fileID: 4102847029191511718}
+  m_Father: {fileID: 6862757549838205918}
   m_LocalEulerAnglesHint: {x: 90, y: -90, z: 0}
 --- !u!95 &-4748361991329772099
 Animator:

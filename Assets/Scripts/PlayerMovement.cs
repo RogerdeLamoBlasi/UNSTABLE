@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -25,6 +26,15 @@ public class PlayerMovement : MonoBehaviour
     private float jumpBufferCounter;
     private bool externalControl;
     private Vector3 swingMomentum;
+
+    // Sistema de AirBlower.
+    private Dictionary<AirBlower, Vector3> airBlowerSources =
+        new Dictionary<AirBlower, Vector3>();
+
+    private Vector3 airBlowerMomentum;
+
+    public float airBlowerMaxSpeed = 24f;
+    public float airBlowerMomentumDrag = 2f;
 
     // Sistema de agarre del slime.
     private float slimeSpeedMultiplier = 1f;
@@ -73,6 +83,22 @@ public class PlayerMovement : MonoBehaviour
     public void SetWind(float speed)
     {
         windSpeed = speed;
+    }
+
+    // Registrar o actualizar el viento de un ventilador.
+    public void SetAirBlowerWind(AirBlower source, Vector3 wind)
+    {
+        if (source == null)
+            return;
+
+        airBlowerSources[source] = wind;
+    }
+
+    // Eliminar un ventilador cuando el jugador sale de su corriente.
+    public void RemoveAirBlowerWind(AirBlower source)
+    {
+        if (source != null)
+            airBlowerSources.Remove(source);
     }
 
     // Activar o desactivar el agarre del slime.
@@ -145,6 +171,9 @@ public class PlayerMovement : MonoBehaviour
         coyoteCounter = 0;
         jumpBufferCounter = 0;
         footstepTimer = 0;
+
+        airBlowerMomentum = Vector3.zero;
+        airBlowerSources.Clear();
     }
 
     void Update()
@@ -154,7 +183,7 @@ public class PlayerMovement : MonoBehaviour
 
         bool grounded = controller.isGrounded;
 
-        // Sonido de aterrizaje (solo si caes con algo de velocidad).
+        // Sonido de aterrizaje.
         if (grounded && !wasGrounded && velocity.y < -3f)
         {
             AudioManager.Instance?.PlaySFX(
@@ -207,7 +236,7 @@ public class PlayerMovement : MonoBehaviour
 
         if (insideSlime)
         {
-            // Este movimiento especial permanece desactivado.
+            // Movimiento especial del slime.
             Vector3 verticalMovement =
                 slimeMovementUp * movementInput.y;
 
@@ -228,6 +257,7 @@ public class PlayerMovement : MonoBehaviour
         {
             displacement = movement * currentSpeed * Time.deltaTime;
 
+            // Impulso de la cuerda.
             displacement += swingMomentum * Time.deltaTime;
 
             swingMomentum = Vector3.Lerp(
@@ -236,7 +266,37 @@ public class PlayerMovement : MonoBehaviour
                 2f * Time.deltaTime
             );
 
+            // Viento del sistema anterior.
             displacement.x += windSpeed * Time.deltaTime;
+
+            // Combinar las fuerzas de todos los ventiladores activos.
+            Vector3 totalAirBlowerAcceleration = Vector3.zero;
+
+            foreach (KeyValuePair<AirBlower, Vector3> source
+                     in airBlowerSources)
+            {
+                if (source.Key != null)
+                    totalAirBlowerAcceleration += source.Value;
+            }
+
+            // Acumular impulso mientras haya viento.
+            if (totalAirBlowerAcceleration.sqrMagnitude > 0.001f)
+            {
+                airBlowerMomentum +=
+                    totalAirBlowerAcceleration * Time.deltaTime;
+
+                airBlowerMomentum = Vector3.ClampMagnitude(
+                    airBlowerMomentum,
+                    airBlowerMaxSpeed
+                );
+            }
+            else
+            {
+                airBlowerMomentum = Vector3.zero;
+            }
+
+            // Aplicar el impulso del ventilador.
+            displacement += airBlowerMomentum * Time.deltaTime;
 
             if (grounded && velocity.y < 0)
                 velocity.y = -2;
@@ -285,6 +345,7 @@ public class PlayerMovement : MonoBehaviour
             displacement.y = velocity.y * Time.deltaTime;
         }
 
+        // Sonidos de pasos.
         if (grounded &&
             velocity.y <= 0.1f &&
             movementInput.magnitude > 0.1f)
@@ -309,6 +370,7 @@ public class PlayerMovement : MonoBehaviour
 
         jumpPressed = false;
 
+        // Limitar movimiento en profundidad.
         float targetZ = Mathf.Clamp(
             transform.position.z + displacement.z,
             minZ,

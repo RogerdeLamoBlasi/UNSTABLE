@@ -218,9 +218,19 @@ public class ObjectPlacement : MonoBehaviour
         PlacedObjectInfo parentInfo =
             hit.collider.GetComponentInParent<PlacedObjectInfo>();
 
-        Transform parent = parentInfo != null
-            ? parentInfo.transform
-            : hit.collider.transform;
+        bool isAirBlower =
+            (movingObject != null &&
+             movingObject.GetComponentInChildren<AirBlower>(true) != null)
+            ||
+            (selectedObject != null &&
+             selectedObject.prefab != null &&
+             selectedObject.prefab.GetComponentInChildren<AirBlower>(true) != null);
+
+        Transform parent = isAirBlower
+            ? null
+            : parentInfo != null
+                ? parentInfo.transform
+                : hit.collider.transform;
 
         if (movingObject != null)
         {
